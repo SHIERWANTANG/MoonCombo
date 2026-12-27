@@ -109,6 +109,17 @@ fn main raise {
     fail("--no-model ignored")
   }
   rejects(built, ["-"], basic)
+  rejects(built, ["--format", "unknown", "examples/oneil.csv"], "")
+  for mode in ["audit", "summary"] {
+    let params = @json.to_json(["--format", mode, "examples/plate.csv"]).stringify()
+    let (code, text, error) : (Int32, String, String) = @json.from_json(
+      @json.parse(cli(release, params, "")),
+    )
+    assert_eq(code, 0)
+    assert_eq(error, "")
+    assert_true(text.contains("\"plate\",\"drug1\""))
+    assert_eq(text.split("\r\n").count(), if mode == "audit" { 38 } else { 3 })
+  }
   rejects(
     release,
     ["--model", "study/results/test.json", "examples/oneil.csv"],

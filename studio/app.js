@@ -69,6 +69,12 @@ function startWorker(){
   worker.onerror=()=>{worker.terminate();worker=null;errorStop('无法启动本地分析引擎。请用支持 Web Worker 的新版浏览器打开完整 HTML 文件。')};
   worker.onmessage=({data})=>{
     if(data.seq!==ui.seq)return;
+    if(data.sheet){
+      closePane();
+      if(!data.csv){showNotice('未能导出，请重新分析后再试。');return}
+      download(data.csv,data.sheet==='audit'?'MoonCombo-audit.csv':'MoonCombo-groups.csv','text/csv;charset=utf-8');
+      showNotice('已生成导出文件');return;
+    }
     if(data.error){errorStop(data.error);return}
     const {payload,view}=queued;
     ui.processing=false;ui.report=data;ui.payload=payload;ui.key=payload.key;

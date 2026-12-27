@@ -132,6 +132,8 @@ pub struct Report {
   plates : Array[Plate]
   groups : Array[Series]
 }
+pub fn Report::audit_csv(Self, include_review? : Bool) -> String
+pub fn Report::summary_csv(Self, include_review? : Bool) -> String
 
 #derive(@debug.Debug, @json.ToJson)
 pub struct Review {

@@ -63,9 +63,11 @@ moon build --target js --release cmd/main cmd/studio cmd/study
 moon run --target js scripts/bundle.mbtx
 moon run --target js scripts/verify.mbtx
 node dist/mooncombo.cjs examples/plate.csv
+node dist/mooncombo.cjs --format audit examples/oneil.csv > audit.csv
+node dist/mooncombo.cjs --format summary examples/gdsc.csv > summary.csv
 ```
 
-文件名 `-` 从标准输入读表，`--readout inhibition|viability|signal` 指定 `response` 含义。成功将 JSON 写入标准输出，失败诊断写入标准错误并以非零状态退出。`--no-model` 只关闭预测。浏览器自动验收另需 Playwright，详见 [演示与验收](docs/DEMO.md)。
+文件名 `-` 从标准输入读表，`--readout inhibition|viability|signal` 指定 `response` 含义。默认将 JSON 写入标准输出，`--format audit` 和 `--format summary` 分别生成逐条和汇总 CSV。网页和命令行共用 MoonBit 导出逻辑。失败诊断写入标准错误并以非零状态退出。`--no-model` 只关闭预测。浏览器自动验收另需 Playwright，详见 [演示与验收](docs/DEMO.md)。
 
 ## 代码与许可
 

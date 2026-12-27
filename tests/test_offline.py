@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
+import math
+import subprocess
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -116,6 +119,11 @@ def exercise(page):
         assert len(rows)==100 and rows[6]["record"]=="7"
         assert rows[6]["rank_bliss"]=="1" and rows[6]["omit_record_rank_bliss"]=="6"
         assert rows[6]["masked_gb3_pct"]=="" and rows[12]["masked_gb3_pct"]!=""
+    compare_cli("audit", "oneil", OUT/"MoonCombo-audit.csv")
+    act('review')
+    with capture_download(page,"audit","hidden-").open(encoding="utf-8-sig",newline='') as f:
+        assert list(csv.DictReader(f))[12]["masked_gb3_pct"]==""
+    act('review')
     svg=capture_download(page,"svg")
     root=ET.parse(svg).getroot()
     assert root.tag.endswith("svg") and "MK-1775" in svg.read_text(encoding="utf8")
@@ -140,6 +148,7 @@ def exercise(page):
     contains(".reviewBand","偏差超过")
     with capture_download(page,"summary").open(encoding="utf-8-sig",newline='') as f:
         rows=list(csv.DictReader(f));assert len(rows)==3 and abs(float(rows[0]["abs_ic50_uM"])-.336234)<.0001
+    compare_cli("summary","gdsc",OUT/"MoonCombo-groups.csv")
     choose(page,"partial")
     text_is("#abs50","—")
     assert loc("#rel50").inner_text()!="—"
@@ -205,9 +214,45 @@ def exercise(page):
     print("PASS 384 / sparse matrices / mobile")
 
 
+def compare_cli(fmt, sample, exported):
+    cli = ROOT / "dist" / "mooncombo.cjs"
+    if cli.exists():
+        raw = subprocess.check_output(["node",str(cli),"--format",fmt,str(ROOT/"examples"/(sample+".csv"))])
+        other = exported.read_bytes()
+        if raw==other:
+            print("PASS byte-for-byte UI/CLI parity",fmt)
+            return
+        # Edge and Node can use different transcendental function implementations.
+        # Compare only derived numerical columns within explicit tolerances.
+        cols = {"rel_ic50_uM","abs_ic50_uM","check_log_linear_uM","check_isotonic_uM",
+                "log10_auc","normalized_auc_pct","fit_bottom","fit_top","hill","r_squared","rmse_pp",
+                "masked_linear_pct","masked_gb3_pct","residual_pp","omit_dose_rel_ic50_uM","omit_dose_abs_ic50_uM"}
+        maxima = {}
+        def parsed(data):
+            assert data.startswith(b'\xef\xbb\xbf')
+            return csv.DictReader(io.StringIO(data.decode("utf-8-sig"),newline=""))
+        ref,got=parsed(raw),parsed(other)
+        assert ref.fieldnames==got.fieldnames
+        for a,b in zip(ref,got,strict=True):
+            for name,value in a.items():
+                if value==b[name]:
+                    continue
+                assert name in cols and value and b[name],(name,value,b[name])
+                x,y=float(value),float(b[name])
+                if name in {"fit_bottom","fit_top","hill"}:
+                    assert math.isclose(x,y,rel_tol=1e-6,abs_tol=5e-6),(name,x,y)
+                elif "ic50" in name:
+                    assert math.isclose(x,y,rel_tol=1e-6,abs_tol=1e-12),(name,x,y)
+                else:
+                    assert math.isclose(x,y,rel_tol=1e-10,abs_tol=1e-9),(name,x,y)
+                maxima[name]=max(maxima.get(name,0),abs(x-y))
+        print("PASS numeric UI/CLI parity",fmt,maxima)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inspect",action="store_true",help="Inspect the initial view only")
+    parser.add_argument("--file",type=Path,default=FILE,help="Local HTML file to test, including downloaded release assets")
     ns=parser.parse_args()
     OUT.mkdir(exist_ok=True,parents=True)
     errors=[]
@@ -221,7 +266,7 @@ def main():
         page.on("pageerror",lambda e:errors.append(str(e)))
         ctx.on("request",lambda r:urls.append(r.url) if r.url.startswith(("http:","https:")) else None)
         try:
-            load(page)
+            load(page,ns.file.resolve())
             inspect(page)
             if not ns.inspect:
                 exercise(page)

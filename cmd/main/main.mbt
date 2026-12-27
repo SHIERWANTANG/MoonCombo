@@ -19,14 +19,18 @@ extern "js" fn entry(run : () -> Unit) -> Unit =
 
 ///|
 fn help() -> Unit {
-  println("MoonCombo 0.1.0  /  UTF-8 CSV or TSV to JSON")
+  println("MoonCombo 0.1.0  /  UTF-8 CSV or TSV to JSON or CSV")
   println(
-    "Usage: mooncombo [--readout auto|inhibition|viability|signal] [--no-model | --model weights.json] FILE",
+    "Usage: mooncombo [--format json|audit|summary] [--readout auto|inhibition|viability|signal] [--no-model | --model weights.json] FILE",
   )
   println(
     "Use - as FILE to read stdin. Output units: µM, %, percentage points.",
   )
 }
+
+///|
+extern "js" fn output(text : String) -> Unit =
+  #| text => {process.stdout.write(text)}
 
 ///|
 fn run() -> Unit raise @mc.InputError {
@@ -36,12 +40,17 @@ fn run() -> Unit raise @mc.InputError {
     return
   }
   let mut how = "auto"
+  let mut format = "json"
   let mut skip = false
   let mut path = ""
   let mut filename = ""
   let mut i = 0
   while i < args.length() {
     match args[i] {
+      "--format" if i + 1 < args.length() => {
+        i += 1
+        format = args[i]
+      }
       "--readout" if i + 1 < args.length() => {
         i += 1
         how = args[i]
@@ -68,7 +77,12 @@ fn run() -> Unit raise @mc.InputError {
     let model = @mc.load_review_model(read_text(path))
     @mc.analyze(csv, readout=how, model~)
   }
-  println(@json.to_json(result).stringify())
+  match format {
+    "json" => println(@json.to_json(result).stringify())
+    "audit" => output(result.audit_csv())
+    "summary" => output(result.summary_csv())
+    _ => raise @mc.Invalid("--format 支持 json、audit 或 summary")
+  }
 }
 
 ///|

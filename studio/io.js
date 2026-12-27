@@ -4,41 +4,6 @@ function download(data,file,type='text/plain;charset=utf-8'){
   a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function safeField(value){
-  let raw=String(value??'');
-  // Spreadsheet formulas, including leading whitespace and fullwidth variants.
-  if(typeof value==='string'&&/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(raw))raw="'"+raw;
-  return '"'+raw.replaceAll('"','""')+'"';
-}
-function csvBytes(rows){
-  return '\uFEFF'+rows.map(row=>row.map(safeField).join(',')).join('\r\n')+'\r\n';
-}
-function csvGroups(){
-  const cols=['group','cell','time','plate','drug1','drug2','mode','coordinates','rel_ic50_uM','abs_ic50_uM','check_log_linear_uM','check_isotonic_uM','observed_peak_pct','log10_auc','normalized_auc_pct','fit_bottom','fit_top','hill','r_squared','rmse_pp','flags'];
-  const rows=[cols];
-  for(const s of ui.report.groups){
-    const d=s.id,c=s.curve,f=c?.fit;
-    rows.push([d.block,d.cell,d.time,d.plate,d.drug1,d.drug2,ui.report.mode,s.points.length,f?.relative_ok?f.midpoint:null,f?.absolute50,c?.checks?.linear50,c?.checks?.isotonic50,c?.peak,c?.log_auc,c?.normalized_auc,f?.bottom,f?.top,f?.hill,f?.r2,f?.rmse,quality(s).join(' | ')]);
-  }
-  return csvBytes(rows);
-}
-function csvDetails(){
-  const cols=['group','cell','time','plate','drug1','drug2','conc1_uM','conc2_uM','record','rep','well','role','mode','input','inhibition_pct','n','mean_pct','sd_pp','ref_hsa_pct','ref_bliss_pct','delta_hsa_pp','delta_bliss_pp','rank_obs','rank_hsa','rank_bliss','omit_record_mean_pct','omit_record_rank_obs','omit_record_delta_hsa_pp','omit_record_rank_hsa','omit_record_delta_bliss_pp','omit_record_rank_bliss','omit_dose_rel_ic50_uM','omit_dose_abs_ic50_uM','masked_linear_pct','masked_gb3_pct','residual_pp','validation_p90_pp','review_flag'];
-  const rows=[];
-  for(const s of ui.report.groups){
-    const d=s.id;
-    for(const p of s.points)p.records.forEach((record,i)=>{
-      const score=p.scores,prev=p.omit[i]?.score,r=ui.review?p.review:null;
-      rows.push([d.block,d.cell,d.time,d.plate,d.drug1,d.drug2,p.a,combo(s)?p.b:null,record.rec,record.rep,record.well,'sample',ui.report.mode,record.input,record.inhibition,p.records.length,p.avg,p.sd,p.ref_hsa,p.ref_bliss,score?.hsa?.value,score?.bliss?.value,score?.observed.rank,score?.hsa?.rank,score?.bliss?.rank,prev?.observed.value,prev?.observed.rank,prev?.hsa?.value,prev?.hsa?.rank,prev?.bliss?.value,prev?.bliss?.rank,p.omit_dose?.relative,p.omit_dose?.absolute,r?.linear,r?.predicted,r?p.avg-r.predicted:null,r?.reference_p90,r?Number(p.alert):null]);
-    });
-  }
-  for(const plate of ui.report.plates)for(const r of plate.controls){
-    const v=['','','',plate.id,'','','','',r.rec,'',r.well,r.role,ui.report.mode,r.input];
-    rows.push(v.concat(Array(cols.length-v.length).fill(null)));
-  }
-  rows.sort((a,b)=>a[8]-b[8]);
-  return csvBytes([cols,...rows]);
-}
 function exportImage(){
   const svg=$('mainChart').cloneNode(true);
   const {width:w,height:h}=svg.viewBox.baseVal;
@@ -103,8 +68,10 @@ async function saveFile(kind){
     if(kind==='session')snapshot();
     else if(kind==='svg'||kind==='png')await saveImage(kind);
     else if(kind==='json')download(JSON.stringify(ui.report),'MoonCombo.json','application/json');
-    else if(kind==='summary')download(csvGroups(),'MoonCombo-groups.csv','text/csv;charset=utf-8');
-    else if(kind==='audit')download(csvDetails(),'MoonCombo-audit.csv','text/csv;charset=utf-8');
+    else if(kind==='summary'||kind==='audit'){
+      worker.postMessage({seq:ui.seq,sheet:kind,includeReview:ui.review});
+      return;
+    }
     closePane();showNotice('已生成导出文件');
   }catch(e){showNotice(e.message||'导出失败，请重试',5000)}
 }
