@@ -1,0 +1,55 @@
+----
+import {
+  "moonbitlang/core/json",
+}
+----
+
+///|
+/// Run from the module root after moon build --release --target js cmd/studio cmd/main.
+extern "js" fn read_file(path : String) -> String =
+  #| p => require('node:fs').readFileSync(p,'utf8').replace(/\r\n/g,'\n')
+
+///|
+extern "js" fn write_file(path : String,body : String) -> Unit =
+  #| (p,t) => {
+  #| const fs = require('node:fs');
+  #| fs.mkdirSync(require('node:path').dirname(p),{recursive:true});
+  #| fs.writeFileSync(p,t,'utf8');
+  #| }
+
+///|
+fn text_file(path : String) -> Json {
+  Json::string(read_file(path))
+}
+
+///|
+fn main raise {
+  let build="_build/js/release/build/cmd/"
+  let models=read_file("study/results/weights.json")
+  let license=read_file("LICENSE")+"\n\nMoonBit Core\n"+read_file("docs/MoonBit-Core-NOTICE.txt")+"\n"+read_file("docs/MoonBit-Core-LICENSE.txt")
+  let v=Json::object({
+    "worker":text_file(build+"studio/studio.js"),
+    "weights":Json::string(models),
+    "selection":@json.parse(read_file("study/results/selection.json")),
+    "test":@json.parse(read_file("study/results/test.json")),
+    "runtime":@json.parse(read_file("study/results/runtime_check.json")),
+    "prism":@json.parse(read_file("study/results/prism.json")),
+    "examples":Json::object({
+      "oneil":text_file("examples/oneil.csv"),
+      "gdsc":text_file("examples/gdsc.csv"),
+      "partial":text_file("examples/partial.csv"),
+      "plate":text_file("examples/plate.csv"),
+    }),
+    "licenses":Json::string(license),
+  })
+  let scripts=["shared","charts","inspector","study","io","app"].map(k=>read_file("studio/"+k+".js")).join("\n")
+  guard !scripts.to_lower().contains("</script") else {fail("Unexpected raw script end tag")}
+  let html=read_file("studio/index.html")
+    .replace(old="/*STYLE*/",new=read_file("studio/style.css")+"\n"+read_file("studio/dialogs.css"))
+    .replace(old="/*APP*/",new=scripts)
+    .replace(old="/*DATA*/",new=v.stringify().replace_all(old="<",new="\\u003c"))
+  write_file("MoonCombo.html",html)
+  let cli="/* MoonCombo 0.1.0\n"+license.replace_all(old="*/",new="* /")+"\n*/\n"+"globalThis.MoonComboWeights="+Json::string(models).stringify()+";\n"+read_file(build+"main/main.js")
+  write_file("dist/mooncombo.cjs",cli)
+  println("Built MoonCombo.html and dist/mooncombo.cjs")
+}

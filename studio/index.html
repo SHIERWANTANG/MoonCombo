@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<title>MoonCombo · 体外药效分析</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<noscript>请启用 JavaScript，MoonCombo 会在本机处理输入，无需联网。</noscript>
+<div class="layout">
+  <aside class="rail" aria-label="数据导航" id="rail">
+    <div class="brand">
+      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#103f43"/>
+        <path d="M29 26A13 13 0 0 1 17.5 6 14.1 14.1 0 1 0 33 25.1Z" fill="#a1f1d7"/>
+        <circle cx="27.6" cy="12" r="3.4" fill="#f8b464"/><circle cx="22" cy="18.8" r="2.6" fill="#fff"/>
+        <circle cx="31.4" cy="19.6" r="1.6" fill="#aceccd"/>
+      </svg>
+      <div><b>MoonCombo</b><small>体外药效分析</small></div>
+      <button class="iconbtn mobile push" data-do="drawer" aria-label="关闭导航" data-symbol="close"></button>
+    </div>
+    <button class="primary importBtn" data-do="import"><span data-symbol="upload"></span>导入数据</button>
+    <section id="recent" hidden></section>
+    <section><h2 class="railTitle">示例数据</h2><nav id="examples"></nav></section>
+    <div class="grow"></div>
+    <section class="links">
+      <button data-do="benchmark"><span data-symbol="chart"></span>模型与验证</button>
+      <button data-do="help"><span data-symbol="book"></span>使用说明</button>
+    </section>
+    <div class="railfoot"><div><span class="lamp"></span>离线运行 <span class="ver">v0.1.0</span></div><span>数据只在本机处理</span></div>
+  </aside>
+  <div class="shade" data-do="drawer"></div>
+  <main>
+    <header class="topbar">
+      <div class="line min0">
+        <button class="mobile iconbtn" data-do="drawer" aria-label="数据导航" data-symbol="menu"></button>
+        <span class="desk crumb">分析工作台</span><span class="desk" data-symbol="chevron"></span>
+        <strong id="crumb">MoonCombo</strong>
+      </div>
+      <div class="line topact">
+        <button class="mobile light" data-do="import" aria-label="导入数据"><span data-symbol="upload"></span>导入</button>
+        <button class="desk light" data-do="raw" data-hasreport><span data-symbol="table"></span>原始数据</button>
+        <button class="dark" data-do="export" data-hasreport><span data-symbol="export"></span>导出<span class="desk">结果</span><span class="desk" data-symbol="down"></span></button>
+      </div>
+    </header>
+    <div class="mainbody">
+      <div id="failure" role="alert" hidden></div>
+      <div id="workspace" aria-busy="true">
+        <div class="loading"><b>MoonCombo</b><br>正在载入本地分析引擎…</div>
+      </div>
+      <footer>仅供体外研究与教学参考，不能用于患者诊疗。<button data-do="help">方法、来源与许可</button></footer>
+    </div>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="modaltitle">
+  <div class="modalhead">
+    <h2 id="modaltitle"></h2>
+    <button class="iconbtn" data-do="close" aria-label="关闭" data-symbol="close"></button>
+  </div>
+  <div id="modalbody"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div id="dropHint" hidden>松开以读取 CSV 或 TSV 文件</div>
+<script id="bundle" type="application/json">/*DATA*/</script>
+<script id="session" type="application/json">null</script>
+<script>
+'use strict';
+/*APP*/
+</script>
+</body></html>
