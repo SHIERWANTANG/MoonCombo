@@ -29,11 +29,25 @@ function benchPane(task='mono'){
     <h3>不同研究的表现</h3><p>差值为模型 MAE 减去插值 MAE。区间按药物或药对成组重抽样 2,000 次估算。</p>
     ${markupTable(['研究','划分','曲线 / 矩阵','组数','插值','模型','差值','95% 区间'],lines)}
     ${extra}
+    ${m?curveBench():''}
     <h3>使用范围</h3>
     <p>原研究取样自 DrugComb 1.5 的 50 个文件区段和 HMS LINCS 20268。CCLE 通过筛选的记录均与开发集药物重合，未计分。HMS 和 PRISM 的标识体系不同，可能包含开发集同种药物。跨来源不代表完全未见药物。</p>
     <p>主研究共 ${count(pack.runtime.mono.n+pack.runtime.combo.n)} 次遮挡复核。MoonBit 与 Python 逐点核对的最大模型预测差为 ${Math.max(pack.runtime.mono.runtime_max_abs,pack.runtime.combo.runtime_max_abs)}。这些结果只检验内点复原，不能用来判断临床疗效、IC₅₀ 准确性或协同作用的显著性。</p>
     <button class="light" data-do="help">方法与来源 ${icon('arrow')}</button>
   </article>`,'wide');
+}
+function curveBench(){
+  const f=pack.ic50.families;
+  const names={exact:'无噪声 4PL',noisy:'普通噪声',mixture:'双组分',one_offset:'单点偏移'};
+  const result=Object.entries(names).map(([key,label])=>{
+    const s=f[key];
+    return tr([label,s.common_n,...['moonbit_4pl','first_linear','isotonic_linear'].map(k=>fmt(s.estimates[k].common.median_abs_log10,4))]);
+  }).join('');
+  const p=f.partial.estimates;
+  return `<h3>单独检验绝对 IC₅₀ · 数学模拟</h3>
+    <p>每类生成 1,000 条已知真值的曲线。表中比较三法都能报告的共同子集，数值为 log₁₀ 浓度绝对误差的中位数。越低越好。该模拟与上面的真实内点复核分开计算。</p>
+    ${markupTable(['模拟条件','共同条数','4PL','首个上穿插值','保序后插值'],result)}
+    <p>出现单点偏移时，插值的中位误差更小。另有 1,000 条真实上平台低于 50% 的模拟曲线，4PL、直接插值和保序后插值各误报 ${p.moonbit_4pl.false_crossing}、${p.first_linear.false_crossing}、${p.isotonic_linear.false_crossing} 次。插值值只作交叉核对。模拟不能替代真实药效标定。</p>`;
 }
 function methods(g){
   return `<article class="article method">

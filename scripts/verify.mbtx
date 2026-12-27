@@ -1,0 +1,128 @@
+----
+import {
+  "moonbitlang/core/json",
+}
+----
+
+///|
+/// End-to-end tests use the CLI as a client would, with no shell interpolation.
+extern "js" fn cli(path : String, args : String, stdin : String) -> String =
+  #| (path,args,stdin) => {
+  #| const r = require("node:child_process").spawnSync(process.execPath,[path,...JSON.parse(args)],{
+  #|   encoding:"utf8",input:stdin,windowsHide:true,maxBuffer:8*1024*1024
+  #| });
+  #| if(r.error)throw r.error;
+  #| return JSON.stringify([r.status,r.stdout,r.stderr]);
+  #| }
+
+///|
+extern "js" fn load_text(path : String) -> String =
+  #| path=>require("node:fs").readFileSync(path,"utf8")
+
+///|
+fn result(path : String, args : Array[String], input : String) -> Json raise {
+  let v : (Int32, String, String) = @json.from_json(
+    @json.parse(cli(path, @json.to_json(args).stringify(), input)),
+  )
+  guard v.0 == 0 && v.2 == "" else { fail("CLI failed: " + v.2) }
+  @json.parse(v.1)
+}
+
+///|
+fn rejects(path : String, args : Array[String], input : String) -> Unit raise {
+  let v : (Int32, String, String) = @json.from_json(
+    @json.parse(cli(path, @json.to_json(args).stringify(), input)),
+  )
+  guard v.0 != 0 && v.1 == "" && v.2.contains("MoonCombo:") else {
+    fail("Expected nonzero status with diagnostics on stderr")
+  }
+}
+
+///|
+extern "js" fn sha256(path : String) -> String =
+  #| p=>require("node:crypto").createHash("sha256").update(require("node:fs").readFileSync(p)).digest("hex")
+
+///|
+fn main raise {
+  let built = "_build/js/release/build/cmd/main/main.js"
+  let release = "dist/mooncombo.cjs"
+  for sample in ["oneil", "gdsc", "plate", "partial"] {
+    let name = "examples/" + sample + ".csv"
+    let output = result(built, [name], "")
+    let packaged = result(release, ["-"], load_text(name))
+    assert_eq(output.stringify(), packaged.stringify())
+    guard output is { "schema": "MoonCombo/1", "groups": Array(groups), .. } else {
+      fail("No groups")
+    }
+    match sample {
+      "oneil" => {
+        guard groups[0] is { "points": Array(points), "reviewed": 4, .. } else {
+          fail("Expected 4 interior cells")
+        }
+        guard points[6]
+          is {
+            "scores": { "bliss": { "rank": 1, "total": 16, .. }, .. },
+            "omit": [
+              { "rec": 7, "score": { "bliss": { "rank": 6, .. }, .. }, .. },
+              ..,
+            ],
+            ..
+          } else {
+          fail("Unexpected influence")
+        }
+      }
+      "gdsc" => {
+        assert_eq(groups.length(), 3)
+        guard groups[0]
+          is {
+            "curve": {
+              "fit": { "relative_ok": true, "absolute50": Number(x, ..), .. },
+              ..
+            },
+            ..
+          } else {
+          fail("Missing crossing")
+        }
+        assert_true((x - 0.336234).abs() < 0.00002)
+      }
+      "plate" => {
+        guard output
+          is { "records": 36, "plates": [{ "size": 96, "wells": 36, .. }], .. } else {
+          fail("Expected raw plate")
+        }
+      }
+      _ => {
+        guard groups[0] is { "curve": { "fit": Object(fields), .. }, .. } &&
+          !fields.contains("absolute50") else {
+          fail("Unexpected partial response IC50")
+        }
+      }
+    }
+  }
+  let basic = "dose,unit,response\n1,uM,70\n"
+  guard result(release, ["--readout", "viability", "-"], basic)
+    is { "groups": [{ "points": [{ "avg": 30, .. }], .. }], .. } else {
+    fail("Viability scaling")
+  }
+  guard result(built, ["--no-model", "examples/gdsc.csv"], "")
+    is { "groups": [{ "reviewed": 0, .. }, ..], .. } else {
+    fail("--no-model ignored")
+  }
+  rejects(built, ["-"], basic)
+  rejects(
+    release,
+    ["--model", "study/results/test.json", "examples/oneil.csv"],
+    "",
+  )
+  rejects(release, ["--invalid"], "")
+  rejects(release, ["-"], "dose,unit,inhibition\n1,uM,100\n-2,uM,40")
+  let w = sha256("study/results/weights.json")
+  let selection = @json.parse(load_text("study/results/selection.json"))
+  guard selection is { "weights_sha256": String(hash), .. } && w == hash else {
+    fail("Weight fingerprint mismatch")
+  }
+  assert_eq(
+    w, "fe4861b8531d1b85ac067265c306257d1156f3cb4320cb95f343c0fdfc27a074",
+  )
+  println("CLI, stdin, bundled model and fingerprints passed")
+}

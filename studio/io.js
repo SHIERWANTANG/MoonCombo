@@ -14,11 +14,11 @@ function csvBytes(rows){
   return '\uFEFF'+rows.map(row=>row.map(safeField).join(',')).join('\r\n')+'\r\n';
 }
 function csvGroups(){
-  const cols=['group','cell','time','plate','drug1','drug2','mode','coordinates','rel_ic50_uM','abs_ic50_uM','observed_peak_pct','log10_auc','normalized_auc_pct','fit_bottom','fit_top','hill','r_squared','rmse_pp','flags'];
+  const cols=['group','cell','time','plate','drug1','drug2','mode','coordinates','rel_ic50_uM','abs_ic50_uM','check_log_linear_uM','check_isotonic_uM','observed_peak_pct','log10_auc','normalized_auc_pct','fit_bottom','fit_top','hill','r_squared','rmse_pp','flags'];
   const rows=[cols];
   for(const s of ui.report.groups){
     const d=s.id,c=s.curve,f=c?.fit;
-    rows.push([d.block,d.cell,d.time,d.plate,d.drug1,d.drug2,ui.report.mode,s.points.length,f?.relative_ok?f.midpoint:null,f?.absolute50,c?.peak,c?.log_auc,c?.normalized_auc,f?.bottom,f?.top,f?.hill,f?.r2,f?.rmse,quality(s).join(' | ')]);
+    rows.push([d.block,d.cell,d.time,d.plate,d.drug1,d.drug2,ui.report.mode,s.points.length,f?.relative_ok?f.midpoint:null,f?.absolute50,c?.checks?.linear50,c?.checks?.isotonic50,c?.peak,c?.log_auc,c?.normalized_auc,f?.bottom,f?.top,f?.hill,f?.r2,f?.rmse,quality(s).join(' | ')]);
   }
   return csvBytes(rows);
 }

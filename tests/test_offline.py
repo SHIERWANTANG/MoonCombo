@@ -129,6 +129,8 @@ def exercise(page):
     assert loc('.curveKey').count()==3
     text_is("#abs50","0.3362")
     text_is("#rel50","0.3061")
+    loc(".auditHelp summary").click()
+    contains(".auditHelp", "保序后插值")
     shot(page,"gdsc",1430,980)
     act("compare")
     assert loc('.curveKey').count()==1

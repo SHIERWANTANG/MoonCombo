@@ -46,6 +46,7 @@ function fitBlock(g,p){
     <div class="cardhead"><h2>单药拟合</h2>${chip(f?'4PL · '+(validGroup?'已拟合':'需复核'):'仅描述',validGroup?'':'warm')}</div>
     <div class="halves"><div><small>相对 IC₅₀ · µM</small><b id="rel50">${r}</b></div><div><small>绝对 IC₅₀ · µM</small><b id="abs50">${a}</b></div></div>
     ${tip?`<p class="miniWarn">${icon('info',15)}${esc(tip)}</p>`:''}
+    <details class="auditHelp"><summary>交叉核对 50% 交点</summary><p class="subtle">对数线性插值 ${dose(c.checks?.linear50)} µM，保序后插值 ${dose(c.checks?.isotonic50)} µM。按各自端点跨越条件找首个上穿，仅供核对，不补填 4PL 缺值。</p></details>
     <dl class="fitgrid">${[['最高实测均值',pct(c.peak)],['归一化 AUC',pct(c.normalized_auc)],['Hill 斜率',fmt(f?.hill)],['R²',fmt(f?.r2,3)],['下 / 上平台',fmt(f?.bottom,1)+' / '+fmt(f?.top,1)],['RMSE',fmt(f?.rmse)+' pp']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <div class="readhead"><b>${dose(p.a,6)} µM · ${pct(p.avg)}</b><span>n = ${p.records.length} · SD ${fmt(p.sd)}</span></div>
     ${readRows(p,'observed')}
@@ -68,7 +69,7 @@ function reviewBand(g,p){
     ${[['实测',pct(p.avg)],['邻点插值',pct(r.linear)],['模型预测',pct(r.predicted)],['实测 − 预测',signed(p.avg-r.predicted)+' pp'],['验证集 P90',fmt(r.reference_p90)+' pp']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
     <p class="subtle">${p.alert?'此点偏差超过原验证集的 P90。':'此点偏差在原验证集的 P90 以内。'}预测不参与排名。不同平台偏差可能很大，标记只供回查。</p>`;
   }else{
-    panel=`<span class="subtle">当前为边界或单药轴，缺少相邻正浓度，模型不外推。${g.reviewed} 个可复核内点中有 ${g.alerts} 个超过原验证集 P90。</span>`;
+    panel=`<span class="subtle">当前点缺少两侧相邻正浓度，模型不外推。${g.reviewed} 个可复核内点中有 ${g.alerts} 个超过原验证集 P90。</span>`;
   }
   return `<section class="card reviewBand"><div class="cardhead"><h2>${icon('layers',18)}遮挡复核</h2>${ui.review&&list.length?step:''}${modelSwitch}</div><div class="inner">${panel}</div></section>`;
 }

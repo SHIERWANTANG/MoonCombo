@@ -11,6 +11,8 @@ pub fn analyze(String, readout? : String, model? : ReviewModel) -> Report raise 
 
 pub fn combo_features(Array[Double], Array[Double], Array[Array[Double]], Int32, Int32) -> Array[Double] raise InputError
 
+pub fn crossings(Array[Double], Array[Double]) -> Crossings raise InputError
+
 pub fn fit_curve(Array[Double], Array[Double]) -> Fit raise InputError
 
 pub fn load_review_model(String) -> ReviewModel raise InputError
@@ -35,8 +37,15 @@ pub struct Control {
 }
 
 #derive(@debug.Debug, @json.ToJson)
+pub struct Crossings {
+  linear50 : Double?
+  isotonic50 : Double?
+}
+
+#derive(@debug.Debug, @json.ToJson)
 pub struct Curve {
   fit : Fit?
+  checks : Crossings?
   path : Array[(Double, Double)]
   log_auc : Double?
   normalized_auc : Double?

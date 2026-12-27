@@ -74,7 +74,10 @@ fn curve_row(line : String) -> String raise {
   }
   let x : Array[Double] = @json.from_json(doses)
   let y : Array[Double] = @json.from_json(values)
-  @json.to_json(@mc.fit_curve(x, y)).stringify()
+  Json::array([
+    @json.to_json(@mc.fit_curve(x, y)),
+    @json.to_json(@mc.crossings(x, y)),
+  ]).stringify()
 }
 
 ///|

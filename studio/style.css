@@ -132,6 +132,8 @@ button.obsrow:hover,button.obsrow.active{background:#e4f5ef;border-radius:6px}
 .halves b{font-size:24px;letter-spacing:-.45px;color:#0d7166;line-height:1.25}
 .fitgrid{gap:10px 17px;margin-top:13px}
 .fitgrid dt{font-size:12px;color:var(--muted)}
+.auditHelp{font-size:12.5px;margin-top:10px}
+.auditHelp p{margin-top:5px}
 .fitgrid dd{font-weight:600}
 .reviewBand,.bottom{margin-top:18px}
 .reviewBand .cardhead{min-height:52px;justify-content:flex-start;flex-wrap:wrap}

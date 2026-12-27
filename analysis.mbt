@@ -54,6 +54,7 @@ pub struct Point {
 #derive(Debug, ToJson)
 pub struct Curve {
   fit : Fit?
+  checks : Crossings?
   path : Array[(Double, Double)]
   log_auc : Double?
   normalized_auc : Double?
@@ -178,6 +179,11 @@ fn curve_summary(
   }
   {
     fit,
+    checks: if n >= 2 {
+      Some(crossings(x, y))
+    } else {
+      None
+    },
     path,
     peak: if n > 0 {
       Some(y.fold(init=y[0], larger))

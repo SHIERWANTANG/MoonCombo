@@ -69,13 +69,20 @@ def evaluate():
             family,x,y,target = json.loads(line)
             l=np.log10(x)
             y=np.asarray(y,dtype=np.float64)
-            result=json.loads(output)
+            result,checks=json.loads(output)
             est=result.get("absolute50")
             if est is not None:
                 assert x[0]<=est<=x[-1] and y[0]<=50<=y[-1]
             fitted=np.log10(est) if est is not None else np.nan
-            logs[family].append([target,fitted,crossing(l,y),crossing(l,isotonic_regression(y).x)])
-    report = dict(seed=SEED,protocol_sha256=digest(ROOT/"IC50.md"),source_sha256=digest(INP),
+            linear,iso=crossing(l,y),crossing(l,isotonic_regression(y).x)
+            for field,reference in (("linear50",linear),("isotonic50",iso)):
+                got=checks.get(field)
+                if np.isnan(reference):
+                    assert got is None
+                else:
+                    assert got is not None and abs(np.log10(got)-reference)<1e-9
+            logs[family].append([target,fitted,linear,iso])
+    report = dict(seed=SEED,reference_interpolation_checks=10000,protocol_sha256=digest(ROOT/"IC50.md"),source_sha256=digest(INP),
                   fits_sha256=digest(FITS),families={})
     for family,rows in logs.items():
         assert len(rows)==1000
