@@ -12,7 +12,7 @@
 | 速查页内的 Noto Sans SC 字形 | © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. 使用系统提供的 Noto Sans SC 子集，PDF 附许可。网页使用系统字体 | [SIL OFL 1.1](docs/NotoSansSC-OFL.txt) |
 | 其他两个示例 | [plate.csv](examples/plate.csv)、[partial.csv](examples/partial.csv) 为项目构造的模拟数据。所有示例中复用的数值不能据以断言重复独立性 | 随项目 MIT |
 
-网页内置的示例和截图应沿用上述归属。点击网页「使用说明」可查到数据出处及离线许可文本。除明确列出的示例和统计结果外，不随发布附件分发大批量原始观测。
+[GDSC1 汇总表](examples/results/gdsc-summary.csv)由单药示例逐组拟合生成，数据归属沿用 DrugComb 的 CC BY 4.0。[O’Neil 核查表](examples/results/oneil-audit.csv)在联用示例中增加了参考值、排名和复核结果，沿用该示例的 MPL-2.0。网页内置的示例和截图沿用上述归属。点击网页「使用说明」可查到数据出处及离线许可文本。除明确列出的示例和统计结果外，不随发布附件分发大批量原始观测。
 
 ## 模型开发与独立检验
 
