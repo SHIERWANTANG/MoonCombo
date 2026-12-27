@@ -1,0 +1,503 @@
+# Public CC BY 4.0 data. Run from project root with curl --config study/drugcomb.curl.
+# Disjoint byte windows in the versioned DrugComb archive. Check lengths and hashes before use.
+parallel
+parallel-max = 3
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "0-9999999"
+output = "study/data/drugcomb-0.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "22000000-25999999"
+output = "study/data/drugcomb-22.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "45000000-48999999"
+output = "study/data/drugcomb-45.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "67000000-70999999"
+output = "study/data/drugcomb-67.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "90000000-93999999"
+output = "study/data/drugcomb-90.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "112000000-115999999"
+output = "study/data/drugcomb-112.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "135000000-138999999"
+output = "study/data/drugcomb-135.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "157000000-160999999"
+output = "study/data/drugcomb-157.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "180000000-183999999"
+output = "study/data/drugcomb-180.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "202000000-205999999"
+output = "study/data/drugcomb-202.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "222000000-225999999"
+output = "study/data/drugcomb-222.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "249000000-250999999"
+output = "study/data/drugcomb-249.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "286000000-289999999"
+output = "study/data/drugcomb-286.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "315000000-318999999"
+output = "study/data/drugcomb-315.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "360000000-363999999"
+output = "study/data/drugcomb-360.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "400000000-403999999"
+output = "study/data/drugcomb-400.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "445000000-448999999"
+output = "study/data/drugcomb-445.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "490000000-493999999"
+output = "study/data/drugcomb-490.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "535000000-538999999"
+output = "study/data/drugcomb-535.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "580000000-583999999"
+output = "study/data/drugcomb-580.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "625000000-628999999"
+output = "study/data/drugcomb-625.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "670000000-673999999"
+output = "study/data/drugcomb-670.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "715000000-718999999"
+output = "study/data/drugcomb-715.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "760000000-763999999"
+output = "study/data/drugcomb-760.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "795000000-796999999"
+output = "study/data/drugcomb-795.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "815000000-816999999"
+output = "study/data/drugcomb-815.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "825000000-826999999"
+output = "study/data/drugcomb-825.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "835000000-836999999"
+output = "study/data/drugcomb-835.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "845000000-846999999"
+output = "study/data/drugcomb-845.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "855000000-856999999"
+output = "study/data/drugcomb-855.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "865000000-866999999"
+output = "study/data/drugcomb-865.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "875000000-876999999"
+output = "study/data/drugcomb-875.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "888000000-889999999"
+output = "study/data/drugcomb-888.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "905000000-906999999"
+output = "study/data/drugcomb-905.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "930000000-931999999"
+output = "study/data/drugcomb-930.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "955000000-956999999"
+output = "study/data/drugcomb-955.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "980000000-981999999"
+output = "study/data/drugcomb-980.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1005000000-1006999999"
+output = "study/data/drugcomb-1005.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1030000000-1031999999"
+output = "study/data/drugcomb-1030.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1090000000-1091999999"
+output = "study/data/drugcomb-1090.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1140000000-1141999999"
+output = "study/data/drugcomb-1140.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1190000000-1191999999"
+output = "study/data/drugcomb-1190.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1240000000-1241999999"
+output = "study/data/drugcomb-1240.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1290000000-1291999999"
+output = "study/data/drugcomb-1290.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1340000000-1341999999"
+output = "study/data/drugcomb-1340.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1390000000-1391999999"
+output = "study/data/drugcomb-1390.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1440000000-1441999999"
+output = "study/data/drugcomb-1440.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1490000000-1491999999"
+output = "study/data/drugcomb-1490.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1540000000-1541999999"
+output = "study/data/drugcomb-1540.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"
+next
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 3
+range = "1640000000-1641999999"
+output = "study/data/drugcomb-1640.csv"
+url = "https://zenodo.org/records/24780030/files/dose_response_v1_5_without_astrazeneca.csv"

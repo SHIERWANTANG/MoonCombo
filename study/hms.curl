@@ -1,0 +1,8 @@
+fail
+location
+silent
+show-error
+max-time = 120
+retry = 2
+output = "study/data/Screen20268_HeiserDS1.xlsx"
+url = "https://lincs.hms.harvard.edu/_static/db/prod-20200624/Screen20268_HeiserDS1.xlsx"
