@@ -158,9 +158,19 @@ def exercise(page):
     contains('.platebody','空白均值 0.043')
     loc('.well[data-do="well"]').first.click()
     contains('.platebody','B1')
+    loc('.well[aria-label^="B3 · #9 ·"]').click()
+    contains('.platebody','B3、C3、D3')
+    contains('.platebody','溶剂对照均值 0.951')
+    assert "4.65%" in loc('.well[aria-label^="B3 · #9 ·"]').get_attribute("aria-label")
     shot(page,"plate",1330,930,True)
     with capture_download(page,"audit","plate-").open(encoding="utf-8-sig",newline='') as f:
         rows=list(csv.DictReader(f));assert len(rows)==36 and rows[0]['role']=='blank' and rows[-1]['role']=='sample'
+        column = [rows[k - 1] for k in (9, 19, 29)]
+        assert [row["well"] for row in column] == ["B3", "C3", "D3"]
+        assert float(column[0]["input"]) == 0.9088
+        check = [100 * (1 - (float(row["input"]) - 0.043) / (0.951 - 0.043)) for row in column]
+        assert round(check[0], 2) == 4.65 and round(sum(check) / 3, 2) == 5.00
+        assert all(abs(float(row["mean_pct"]) - sum(check) / 3) < 1e-10 for row in column)
     print("PASS single agent / IC50 / comparator / raw plate / audit export")
     import_csv("dose,unit,response\n1,uM,25")
     contains("#inputError","读数含义")

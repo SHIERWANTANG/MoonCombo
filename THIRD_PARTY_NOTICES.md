@@ -9,7 +9,7 @@
 | MoonBit 核心库 | [moonbitlang/core](https://github.com/moonbitlang/core)，通过编译进入单文件网页和命令行程序。保留 International Digital Economy Academy 及底层数学实现的声明 | [Apache-2.0](docs/MoonBit-Core-LICENSE.txt) 与 [NOTICE](docs/MoonBit-Core-NOTICE.txt) |
 | [联用示例](examples/oneil.csv) | Shuyu Zheng、Jing Tang，[synergyfinder](https://github.com/shuyuzheng/synergyfinder/blob/master/DESCRIPTION) 的 [ONEIL_screening_data.rda](https://github.com/shuyuzheng/synergyfinder/blob/master/data/ONEIL_screening_data.rda)，原始 Git blob `892694edbf33014b037537ff72461c0405e25006`。从第 1 块提取 100 行，重排为 CSV，按每个坐标的原顺序添加 rep。原始研究见 [O’Neil 等，2016](https://pubmed.ncbi.nlm.nih.gov/26983881/)。未移植该包源代码 | 转换后的示例文件按原包的 [MPL-2.0](docs/MPL-2.0.txt) 单独提供。网页「导入数据」可直接下载对应 CSV 源文件 |
 | [单药示例](examples/gdsc.csv) | Jing Tang，[DrugComb Raw Data and Identifiers](https://doi.org/10.5281/zenodo.24780030)，2026。取 GDSC1 区块 493797、493409、493231，保留原始浓度和抑制率，选择字段、改列名和顺序。这三条来自开发数据，仅供示例 | [CC BY 4.0](docs/CC-BY-4.0.txt) · [条款网址](https://creativecommons.org/licenses/by/4.0/) |
-| 申报书内的 Noto Sans SC 字形 | © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. 使用系统提供的 Noto Sans SC 子集，PDF 附许可。网页使用系统字体 | [SIL OFL 1.1](docs/NotoSansSC-OFL.txt) |
+| 速查页内的 Noto Sans SC 字形 | © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. 使用系统提供的 Noto Sans SC 子集，PDF 附许可。网页使用系统字体 | [SIL OFL 1.1](docs/NotoSansSC-OFL.txt) |
 | 其他两个示例 | [plate.csv](examples/plate.csv)、[partial.csv](examples/partial.csv) 为项目构造的模拟数据。所有示例中复用的数值不能据以断言重复独立性 | 随项目 MIT |
 
 网页内置的示例和截图应沿用上述归属。点击网页「使用说明」可查到数据出处及离线许可文本。除明确列出的示例和统计结果外，不随发布附件分发大批量原始观测。

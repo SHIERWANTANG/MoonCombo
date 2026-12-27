@@ -5,7 +5,7 @@
 
 **把一张体外药效表变成可以逐条核对的结果。** MoonCombo 用 MoonBit 处理浓度反应、联用矩阵与重复读数。打开一个 HTML 就能在断网状态下导入 CSV、回查原始记录、试算排名变化、导出图表和可重开的分析报告。
 
-[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo.html) · [两分钟演示](docs/DEMO.md) · [申报书 PDF](docs/MoonCombo-brief.pdf) · [申报正文](docs/SUBMISSION.md) · [版本与附件](https://github.com/SHIERWANTANG/MoonCombo/releases)
+[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo.html) · [两分钟演示](docs/DEMO.md) · [运行与验证速查 PDF](docs/MoonCombo-brief.pdf) · [速查正文](docs/BRIEF.md) · [版本与附件](https://github.com/SHIERWANTANG/MoonCombo/releases)
 
 [从一条读数看源码](docs/ARCHITECTURE.md) · [算法与验证](docs/VALIDATION.md) · [研究复现](study/README.md) · [数据与许可](THIRD_PARTY_NOTICES.md)
 
