@@ -1,0 +1,29 @@
+# Broad PRISM Repurposing 20Q2, Figshare article 20564034 v1. For the separate post-lock study only.
+parallel
+parallel-max = 2
+fail
+location
+show-error
+silent
+max-time = 90
+retry = 2
+output = "study/data/prism-readme.txt"
+url = "https://ndownloader.figshare.com/files/36794613"
+next
+fail
+location
+show-error
+silent
+max-time = 90
+retry = 2
+output = "study/data/prism-treatments.csv"
+url = "https://ndownloader.figshare.com/files/36794619"
+next
+fail
+location
+show-error
+silent
+max-time = 180
+retry = 2
+output = "study/data/prism-log2.csv"
+url = "https://ndownloader.figshare.com/files/36794616"
