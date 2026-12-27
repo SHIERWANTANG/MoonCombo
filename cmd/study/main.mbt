@@ -33,17 +33,22 @@ fn compute(line : String) -> String raise {
 }
 
 ///|
-extern "js" fn stream(f : (String) -> String, audit : Bool) -> Unit =
-  #| (f,audit) => {
+extern "js" fn stream(
+  f : (String) -> String,
+  source : String,
+  target : String,
+) -> Unit =
+  #| (f,source,target) => {
   #| const fs=require('node:fs'), dir='study/work/';
-  #| const buff = fs.readFileSync(dir+'series.jsonl','utf8');
-  #| const out=fs.openSync(dir+(audit?'runtime.jsonl':'features.jsonl'),'w');
+  #| const buff = fs.readFileSync(dir+source+'.jsonl','utf8');
+  #| const out=fs.openSync(dir+target+'.jsonl','w');
   #| let n=0, chunk='';
   #| try{
   #| for(const s of buff.split('\n')) {
   #| if(!s.trim())continue;
   #| chunk+=f(s)+'\n';n++;
   #| if(n%256===0){fs.writeFileSync(out,chunk);chunk='';}
+  #| if(n%100000===0)console.log('Processed:',n);
   #| }
   #| if(chunk)fs.writeFileSync(out,chunk);
   #| } finally {fs.closeSync(out);}
@@ -53,6 +58,24 @@ extern "js" fn stream(f : (String) -> String, audit : Bool) -> Unit =
 ///|
 extern "js" fn is_audit() -> Bool =
   #| () => process.argv.includes('--audit')
+
+///|
+extern "js" fn is_prism() -> Bool =
+  #| () => process.argv.includes('--prism')
+
+///|
+fn prism_row(line : String, model : @mc.ReviewModel) -> String raise {
+  guard @json.parse(line) is [_, _, doses, obs, at] else {
+    fail("Invalid transport record")
+  }
+  let i : Int32 = @json.from_json(at)
+  let x : Array[Double] = @json.from_json(doses)
+  let y : Array[Double] = @json.from_json(obs)
+  let outcome = y[i]
+  y[i] = 0.0
+  let f = @mc.mono_features(x, y, i)
+  @json.to_json([outcome, f[0], f[1], f[2], model.review(f).predicted]).stringify()
+}
 
 ///|
 extern "js" fn read_model() -> String =
@@ -80,10 +103,13 @@ fn audit_line(line : String, model : @mc.ReviewModel) -> String raise {
 
 ///|
 fn main {
-  if is_audit() {
+  if is_prism() {
     let model = try! @mc.load_review_model(read_model())
-    stream(line => try! audit_line(line, model), true)
+    stream(line => try! prism_row(line, model), "prism", "prism-predicted")
+  } else if is_audit() {
+    let model = try! @mc.load_review_model(read_model())
+    stream(line => try! audit_line(line, model), "series", "runtime")
   } else {
-    stream(line => try! compute(line), false)
+    stream(line => try! compute(line), "series", "features")
   }
 }
