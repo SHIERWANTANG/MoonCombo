@@ -10,7 +10,7 @@
 | 绝对 IC₅₀ 是否准确 | 5,000 条生成函数已知的数学曲线 | 交点误差、可报告比例及不存在交点时的误报 |
 | 参照差值、排名及导出是否正确 | 独立公式、公开样例、三目标测试、离线浏览器与命令行核对 | 软件行为，不提供协同作用或临床疗效的真值 |
 
-[原始研究方案](../study/PROTOCOL.md)于本地提交 [1702c20](https://github.com/SHIERWANTANG/MoonCombo/commit/1702c20) 固定。[50867c5](https://github.com/SHIERWANTANG/MoonCombo/commit/50867c5) 保存模型权重和选择结果，[68a5d76](https://github.com/SHIERWANTANG/MoonCombo/commit/68a5d76) 记录留出结果。追加的 [PRISM 方案](../study/PRISM.md)和 [IC₅₀ 方案](../study/IC50.md)在各自评估前单独固定。这些是仓库内的时间顺序记录，未对外预注册。
+[原始研究方案](../study/PROTOCOL.md)于本地提交 [1702c20](https://github.com/SHIERWANTANG/MoonCombo/commit/1702c202e8d361a9b70b6bf7463c8a3807312ddd) 固定。[50867c5](https://github.com/SHIERWANTANG/MoonCombo/commit/50867c5f0aea239c9ee3b75bde237080d64d89ad) 保存模型权重和选择结果，[68a5d76](https://github.com/SHIERWANTANG/MoonCombo/commit/68a5d768406273c24310234afd10da737bdf7f47) 记录留出结果。追加的 [PRISM 方案](../study/PRISM.md)和 [IC₅₀ 方案](../study/IC50.md)在各自评估前单独固定。这些是仓库内的时间顺序记录，未对外预注册。
 
 ## 2. 真实数据如何分开
 
