@@ -1,0 +1,37 @@
+plate,plate_size,well,role,drug,cell,dose,unit,signal,rep
+Demo-96,96,A1,blank,,,,,0.041,
+Demo-96,96,A2,blank,,,,,0.045,
+Demo-96,96,A3,blank,,,,,0.043,
+Demo-96,96,A4,vehicle,,,,,0.937,
+Demo-96,96,A5,vehicle,,,,,0.965,
+Demo-96,96,A6,vehicle,,,,,0.951,
+Demo-96,96,B1,sample,示例 A,模拟样本,0.005,uM,0.9448,1
+Demo-96,96,B2,sample,示例 A,模拟样本,0.010,uM,0.9373,1
+Demo-96,96,B3,sample,示例 A,模拟样本,0.020,uM,0.9088,1
+Demo-96,96,B4,sample,示例 A,模拟样本,0.040,uM,0.8645,1
+Demo-96,96,B5,sample,示例 A,模拟样本,0.080,uM,0.7437,1
+Demo-96,96,B6,sample,示例 A,模拟样本,0.160,uM,0.5860,1
+Demo-96,96,B7,sample,示例 A,模拟样本,0.320,uM,0.3763,1
+Demo-96,96,B8,sample,示例 A,模拟样本,0.640,uM,0.2547,1
+Demo-96,96,B9,sample,示例 A,模拟样本,1.280,uM,0.1545,1
+Demo-96,96,B10,sample,示例 A,模拟样本,2.560,uM,0.1435,1
+Demo-96,96,C1,sample,示例 A,模拟样本,0.005,uM,0.9324,2
+Demo-96,96,C2,sample,示例 A,模拟样本,0.010,uM,0.9483,2
+Demo-96,96,C3,sample,示例 A,模拟样本,0.020,uM,0.8994,2
+Demo-96,96,C4,sample,示例 A,模拟样本,0.040,uM,0.8720,2
+Demo-96,96,C5,sample,示例 A,模拟样本,0.080,uM,0.7381,2
+Demo-96,96,C6,sample,示例 A,模拟样本,0.160,uM,0.5894,2
+Demo-96,96,C7,sample,示例 A,模拟样本,0.320,uM,0.3751,2
+Demo-96,96,C8,sample,示例 A,模拟样本,0.640,uM,0.2537,2
+Demo-96,96,C9,sample,示例 A,模拟样本,1.280,uM,0.1577,2
+Demo-96,96,C10,sample,示例 A,模拟样本,2.560,uM,0.1382,2
+Demo-96,96,D1,sample,示例 A,模拟样本,0.005,uM,0.9378,3
+Demo-96,96,D2,sample,示例 A,模拟样本,0.010,uM,0.9409,3
+Demo-96,96,D3,sample,示例 A,模拟样本,0.020,uM,0.9087,3
+Demo-96,96,D4,sample,示例 A,模拟样本,0.040,uM,0.8611,3
+Demo-96,96,D5,sample,示例 A,模拟样本,0.080,uM,0.3005,3
+Demo-96,96,D6,sample,示例 A,模拟样本,0.160,uM,0.5758,3
+Demo-96,96,D7,sample,示例 A,模拟样本,0.320,uM,0.3896,3
+Demo-96,96,D8,sample,示例 A,模拟样本,0.640,uM,0.2386,3
+Demo-96,96,D9,sample,示例 A,模拟样本,1.280,uM,0.1732,3
+Demo-96,96,D10,sample,示例 A,模拟样本,2.560,uM,0.1227,3
