@@ -64,6 +64,20 @@ extern "js" fn is_prism() -> Bool =
   #| () => process.argv.includes('--prism')
 
 ///|
+extern "js" fn check_curves() -> Bool =
+  #| () => process.argv.includes('--curves')
+
+///|
+fn curve_row(line : String) -> String raise {
+  guard @json.parse(line) is [_, doses, values, _] else {
+    fail("Invalid synthetic curve")
+  }
+  let x : Array[Double] = @json.from_json(doses)
+  let y : Array[Double] = @json.from_json(values)
+  @json.to_json(@mc.fit_curve(x, y)).stringify()
+}
+
+///|
 fn prism_row(line : String, model : @mc.ReviewModel) -> String raise {
   guard @json.parse(line) is [_, _, doses, obs, at] else {
     fail("Invalid transport record")
@@ -103,7 +117,9 @@ fn audit_line(line : String, model : @mc.ReviewModel) -> String raise {
 
 ///|
 fn main {
-  if is_prism() {
+  if check_curves() {
+    stream(line => try! curve_row(line), "ic50", "ic50-fits")
+  } else if is_prism() {
     let model = try! @mc.load_review_model(read_model())
     stream(line => try! prism_row(line, model), "prism", "prism-predicted")
   } else if is_audit() {
