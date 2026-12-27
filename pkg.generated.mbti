@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mooncombo/mooncombo"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn combo_features(Array[Double], Array[Double], Array[Array[Double]], Int32, Int32) -> Array[Double] raise InputError
+
+pub fn fit_curve(Array[Double], Array[Double]) -> Fit raise InputError
+
+pub fn mono_features(Array[Double], Array[Double], Int32) -> Array[Double] raise InputError
+
+pub fn references(Double, Double) -> (Double, Double) raise InputError
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror InputError {
+  Invalid(String)
+}
+
+// Types and methods
+#derive(@debug.Debug, @json.ToJson)
+pub struct Fit {
+  bottom : Double
+  top : Double
+  midpoint : Double
+  hill : Double
+  rmse : Double
+  r2 : Double?
+  absolute50 : Double?
+  relative_ok : Bool
+  flags : Array[String]
+}
+
+// Type aliases
+
+// Traits

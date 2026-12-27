@@ -1,0 +1,120 @@
+{
+  "ALMANAC": {
+    "consolidated": 29153,
+    "duplicate_signal_excluded": 2,
+    "edge_blocks": 26,
+    "eligible_blocks": 29175,
+    "eligible_readings": 480296,
+    "input_blocks": 29185,
+    "input_readings": 480536,
+    "no_distinct_cid": 10,
+    "test": 6241,
+    "train": 16724,
+    "valid": 6186
+  },
+  "CCLE": {
+    "consolidated": 3157,
+    "edge_blocks": 2,
+    "eligible_blocks": 3163,
+    "eligible_readings": 25283,
+    "input_blocks": 3167,
+    "input_readings": 25307,
+    "overlap_excluded": 3157,
+    "too_short": 4
+  },
+  "CTRPV2": {
+    "consolidated": 11649,
+    "edge_blocks": 20,
+    "eligible_blocks": 11661,
+    "eligible_readings": 182536,
+    "input_blocks": 15215,
+    "input_readings": 238193,
+    "no_distinct_cid": 2102,
+    "not_single": 1452,
+    "test": 2281,
+    "train": 6889,
+    "valid": 2479
+  },
+  "FLOBAK": {
+    "consolidated": 171,
+    "edge_blocks": 2,
+    "eligible_blocks": 576,
+    "eligible_readings": 20736,
+    "external": 171,
+    "input_blocks": 576,
+    "input_readings": 20736
+  },
+  "GDSC1": {
+    "consolidated": 12778,
+    "edge_blocks": 12,
+    "eligible_blocks": 12778,
+    "eligible_readings": 115002,
+    "input_blocks": 17482,
+    "input_readings": 147302,
+    "no_distinct_cid": 2591,
+    "test": 2210,
+    "too_short": 2113,
+    "train": 8629,
+    "valid": 1939
+  },
+  "HMS20268": {
+    "bad_row": 54,
+    "consolidated": 4858,
+    "eligible_blocks": 4858,
+    "eligible_readings": 83178,
+    "external": 4858,
+    "input_blocks": 4858,
+    "input_readings": 83232
+  },
+  "NCATS_DIPG": {
+    "consolidated": 899,
+    "edge_blocks": 6,
+    "eligible_blocks": 899,
+    "eligible_readings": 56876,
+    "external": 893,
+    "input_blocks": 899,
+    "input_readings": 56876,
+    "overlap_excluded": 6
+  },
+  "NCATS_ES(FAKI/AURKI)": {
+    "consolidated": 332,
+    "edge_blocks": 1,
+    "eligible_blocks": 332,
+    "eligible_readings": 11952,
+    "external": 332,
+    "input_blocks": 332,
+    "input_readings": 11952
+  },
+  "NCATS_ES(NAMPT+PARP)": {
+    "consolidated": 878,
+    "edge_blocks": 5,
+    "eligible_blocks": 896,
+    "eligible_readings": 40576,
+    "external": 868,
+    "input_blocks": 902,
+    "input_readings": 41176,
+    "no_distinct_cid": 6,
+    "overlap_excluded": 10
+  },
+  "NCATS_HL": {
+    "consolidated": 381,
+    "edge_blocks": 3,
+    "eligible_blocks": 381,
+    "eligible_readings": 16212,
+    "external": 379,
+    "input_blocks": 381,
+    "input_readings": 16212,
+    "overlap_excluded": 2
+  },
+  "ONEIL": {
+    "consolidated": 5021,
+    "edge_blocks": 22,
+    "eligible_blocks": 20049,
+    "eligible_readings": 501225,
+    "input_blocks": 20049,
+    "input_readings": 501225,
+    "test": 922,
+    "train": 3080,
+    "valid": 1019
+  }
+}
