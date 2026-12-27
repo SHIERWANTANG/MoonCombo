@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn analyze(String, readout? : String, model? : ReviewModel) -> Report raise InputError
+
 pub fn combo_features(Array[Double], Array[Double], Array[Array[Double]], Int32, Int32) -> Array[Double] raise InputError
 
 pub fn fit_curve(Array[Double], Array[Double]) -> Fit raise InputError
@@ -25,6 +27,23 @@ pub(all) suberror InputError {
 
 // Types and methods
 #derive(@debug.Debug, @json.ToJson)
+pub struct Control {
+  rec : Int32
+  well : String
+  role : String
+  input : Double
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Curve {
+  fit : Fit?
+  path : Array[(Double, Double)]
+  log_auc : Double?
+  normalized_auc : Double?
+  peak : Double?
+}
+
+#derive(@debug.Debug, @json.ToJson)
 pub struct Fit {
   bottom : Double
   top : Double
@@ -38,6 +57,74 @@ pub struct Fit {
 }
 
 #derive(@debug.Debug, @json.ToJson)
+pub struct Midpoints {
+  relative : Double?
+  absolute : Double?
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Omission {
+  rec : Int32
+  score : Scores
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Plate {
+  id : String
+  size : Int32
+  wells : Int32
+  controls : Array[Control]
+  blank : Double?
+  vehicle : Double?
+  blank_sd : Double?
+  vehicle_sd : Double?
+  flags : Array[String]
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Point {
+  i : Int32
+  j : Int32
+  a : Double
+  b : Double
+  avg : Double
+  sd : Double?
+  records : Array[Reading]
+  ref_hsa : Double?
+  ref_bliss : Double?
+  scores : Scores?
+  omit : Array[Omission]
+  omit_dose : Midpoints?
+  review : Review?
+  alert : Bool
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Rank {
+  value : Double
+  rank : Int32
+  total : Int32
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Reading {
+  rec : Int32
+  rep : String
+  well : String
+  input : Double
+  inhibition : Double
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Report {
+  schema : String
+  mode : String
+  records : Int32
+  plates : Array[Plate]
+  groups : Array[Series]
+}
+
+#derive(@debug.Debug, @json.ToJson)
 pub struct Review {
   predicted : Double
   linear : Double
@@ -46,6 +133,36 @@ pub struct Review {
 
 type ReviewModel
 pub fn ReviewModel::review(Self, Array[Double]) -> Review raise InputError
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Scores {
+  observed : Rank
+  hsa : Rank?
+  bliss : Rank?
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Series {
+  id : SeriesKey
+  kind : String
+  xs : Array[Double]
+  ys : Array[Double]
+  points : Array[Point]
+  curve : Curve?
+  reviewed : Int32
+  alerts : Int32
+  flags : Array[String]
+}
+
+#derive(Eq, Hash, @debug.Debug, @json.ToJson)
+pub struct SeriesKey {
+  block : String
+  cell : String
+  time : String
+  plate : String
+  drug1 : String
+  drug2 : String
+}
 
 // Type aliases
 
