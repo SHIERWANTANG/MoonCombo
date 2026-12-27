@@ -1,0 +1,12 @@
+_build/
+.mooncakes/
+.venv/
+__pycache__/
+.pytest_cache/
+study/data/
+study/work/
+*.pyc
+*.tmp
+*.bak
+.DS_Store
+dist/
