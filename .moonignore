@@ -1,0 +1,19 @@
+# Distribute the reusable core and its tests only. Studio, CLI, research
+# inputs, outputs and local artifacts stay out of the registry archive.
+*
+!/analysis.mbt
+!/analysis_test.mbt
+!/crossings.mbt
+!/crossings_test.mbt
+!/csv_export.mbt
+!/csv_export_wbtest.mbt
+!/delimited.mbt
+!/features.mbt
+!/numeric.mbt
+!/numeric_test.mbt
+!/readings.mbt
+!/review.mbt
+!/moon.mod
+!/moon.pkg
+!/LICENSE
+!/LIBRARY.md

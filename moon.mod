@@ -4,7 +4,9 @@ version = "0.1.0"
 
 license = "MIT"
 
-readme = "README.md"
+readme = "LIBRARY.md"
+
+repository = "https://github.com/SHIERWANTANG/MoonCombo"
 
 keywords = [ "pharmacology", "statistics", "dose-response", "synergy" ]
 

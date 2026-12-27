@@ -24,7 +24,7 @@
 
 ```sh
 moon fmt --check
-moon fmt --check scripts/bundle.mbtx scripts/verify.mbtx
+moon fmt --check scripts/bundle.mbtx scripts/verify.mbtx scripts/registry.mbtx
 moon check --target all --deny-warn
 moon test --target js --deny-warn
 moon test --target wasm --deny-warn
@@ -32,12 +32,14 @@ moon test --target wasm-gc --deny-warn
 moon build --release --target js --deny-warn cmd/main cmd/study cmd/studio
 moon run --target js --deny-warn scripts/bundle.mbtx
 moon run --target js --deny-warn scripts/verify.mbtx
+moon run --target js --deny-warn scripts/registry.mbtx
 python -m pip install playwright==1.66.1
 python -m playwright install --only-shell chromium
 python tests/test_offline.py
 ```
 
 - **库测试**覆盖相对/绝对中点、部分响应、无跨越、目标遮挡、矩阵对称性、混合单位、CSV 引号、重复孔和同板对照、缺格、并列排名、逐条移除、CSV 文字转义与原始顺序。每个目标 25 项，同一组测试按目标重复运行。
+- **独立依赖测试**从实际归档重建一个本地工作区，用第二个模块编译运行 [核心库示例](../LIBRARY.md)。归档与工作台分开，工作区每个目标共 26 项，包括同一组 25 项库测试及 1 项外部调用测试。此项随主分支补充，复核原 v0.1.0 发行包时请用该快照内的命令。
 - **命令行**检查四个内置示例、模型指纹、标准输入、关闭预测、损坏权重、读数方向和非法参数。`--format audit` 的记录号对应非空数据行序号，`--format summary` 按实验组汇总。表头和文字字段加引号，潜在表格公式以单引号保护，数值负号保留。
 - **网页**离线打开实际文件，执行矩阵、单药、孔板、导入错误、下载、交互报告重开及含特殊字符标签的测试。实际网络请求或浏览器脚本错误会令验收失败。Windows 优先使用系统 Edge，否则使用 Playwright Chromium。测试其他文件可传 `--file 路径`。
 - **跨端**原始读数、记录号、排名、提示和缺值逐项一致。O’Neil 核查 CSV 在本机两个运行时逐字节相同。GDSC 汇总表的拟合交点受不同数学实现的尾数影响，本次绝对交点差最大约 2.4 × 10⁻⁹ µM。上下平台差最大约 2.2 × 10⁻⁶ 个百分点。测试仅对明确列出的派生数值允许数值容差，详见 [compare_cli](../tests/test_offline.py)。

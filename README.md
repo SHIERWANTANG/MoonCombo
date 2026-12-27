@@ -7,7 +7,7 @@
 
 [下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo.html) · [两分钟演示](docs/DEMO.md) · [运行与验证速查 PDF](docs/MoonCombo-brief.pdf) · [速查正文](docs/BRIEF.md) · [版本与附件](https://github.com/SHIERWANTANG/MoonCombo/releases)
 
-[从一条读数看源码](docs/ARCHITECTURE.md) · [算法与验证](docs/VALIDATION.md) · [研究复现](study/README.md) · [数据与许可](THIRD_PARTY_NOTICES.md)
+[从一条读数看源码](docs/ARCHITECTURE.md) · [MoonBit 库示例](LIBRARY.md) · [算法与验证](docs/VALIDATION.md) · [研究复现](study/README.md) · [数据与许可](THIRD_PARTY_NOTICES.md)
 
 > 下载后保存为 `MoonCombo.html`，用现代浏览器直接打开。无需服务器、账户、网络、Python 或 GPU。仅用于已有体外读数的研究和教学，不能据此判断患者疗效或决定用药。
 
@@ -70,6 +70,14 @@ node dist/mooncombo.cjs --format summary examples/gdsc.csv > summary.csv
 ```
 
 文件名 `-` 从标准输入读表，`--readout inhibition|viability|signal` 指定 `response` 含义。默认将 JSON 写入标准输出，`--format audit` 和 `--format summary` 分别生成逐条和汇总 CSV。网页和命令行共用 MoonBit 导出逻辑。失败诊断写入标准错误并以非零状态退出。`--no-model` 只关闭预测。浏览器自动验收另需 Playwright，详见 [演示与验收](docs/DEMO.md)。
+
+## 作为 MoonBit 库使用
+
+[核心库文档](LIBRARY.md)的例子可以直接放进独立的 MoonBit 项目。默认的 `analyze` 无需模型，不读写文件。在源码根目录执行 `moon package --list` 可构建核心包。`.moonignore` 只保留核心、测试、库文档、许可证和模块配置。完整程序、案例、数据出处及研究记录见 GitHub Release 和仓库。
+
+本地验收命令 `moon run --target js --deny-warn scripts/registry.mbtx` 使用系统临时目录构建并解开真实归档，逐项对比文件，再用独立模块运行库文档示例。需 MoonBit、Node.js 及 Python 3 标准库，每个目标运行 25 项库测试和 1 项调用方测试。
+
+源码中的 `mooncombo/mooncombo` 是本地模块名。若维护者已运行 `moon login` 并通过 `moon whoami` 核对用户名，可给上面的验收命令追加 `-- --account`，在临时目录生成以实际账号为前缀的候选包。仓库源文件保持原样。脚本不会上传文件，也不会把任何登录信息打进包中。发布前需在输出的 `package` 目录中执行 `moon publish --dry-run`，远端状态以 [Mooncakes](https://mooncakes.io/) 为准。
 
 ## 代码与许可
 

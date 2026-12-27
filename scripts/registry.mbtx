@@ -1,0 +1,115 @@
+///|
+/// Build and verify a registry archive. Nothing here publishes, authenticates
+/// or changes the module in the checkout. The account mode reads only the
+/// public username shown by moon whoami.
+extern "js" fn account_name() -> String =
+  #| () => {
+  #|   const args=process.argv.slice(2);
+  #|   if (!args.length) return "mooncombo";
+  #|   if (args.length!==1||args[0]!=="--account") throw Error("Use no arguments for local testing or --account for the signed-in namespace");
+  #|   const s=require("node:child_process").execFileSync("moon",["whoami"],{encoding:"utf8",windowsHide:true});
+  #|   const match=/^Logged in as ([a-zA-Z0-9][a-zA-Z0-9_.-]*)$/.exec(s.trim());
+  #|   return match ? match[1] : "";
+  #| }
+
+///|
+extern "js" fn staging_dir() -> String =
+  #| () => {
+  #|   const fs=require("node:fs");
+  #|   const path=require("node:path");
+  #|   // A checkout's ignore rules can otherwise suppress a nested package.
+  #|   const base=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"mooncombo-"));
+  #|   for(const name of ["package","check","check/consumer"]) fs.mkdirSync(base+"/"+name);
+  #|   return base;
+  #| }
+
+///|
+extern "js" fn read_text(path : String) -> String =
+  #| path => require("node:fs").readFileSync(path,"utf8").replace(/\r\n/g,"\n")
+
+///|
+extern "js" fn create_file(path : String, data : String) -> Unit =
+  #| (path,data) => require("node:fs").writeFileSync(path,data,{flag:"wx"})
+
+///|
+extern "js" fn moon(cwd : String, args : FixedArray[String]) -> Unit =
+  #| (cwd,args) => {
+  #|   require("node:child_process").execFileSync("moon",args,{cwd,stdio:"inherit",windowsHide:true});
+  #| }
+
+///|
+/// Extract the archive created by moon package, so an external consumer tests
+/// what will actually be distributed. Only the Python standard library is used.
+extern "js" fn unpack_and_check(
+  base : String,
+  files : FixedArray[String],
+) -> Unit =
+  #| (base,expected) => {
+  #|   const fs=require("node:fs"),cp=require("node:child_process");
+  #|   const src=base+"/package",publish=src+"/_build/publish";
+  #|   const names=fs.readdirSync(publish).filter(n=>n.endsWith(".zip"));
+  #|   if (names.length!==1) throw Error("Expected one local archive");
+  #|   const archive=publish+"/"+names[0],dest=base+"/check/library";
+  #|   cp.execFileSync(process.env.PYTHON||"python",["-I","-c","from zipfile import main; main()","-e",archive,dest],{stdio:"inherit",windowsHide:true});
+  #|   if (!fs.existsSync(dest)) throw Error("Package archive is empty");
+  #|   const actual=fs.readdirSync(dest).sort();
+  #|   if(JSON.stringify(actual)!==JSON.stringify(expected.slice().sort())) throw Error("Unexpected archive entries");
+  #|   for (const name of actual) {
+  #|     const original=fs.readFileSync(src+"/"+name),copy=fs.readFileSync(dest+"/"+name);
+  #|     if(!original.equals(copy)) throw Error("Packaged content differs: "+name);
+  #|   }
+  #|   console.log("Checked all",actual.length,"files in",archive);
+  #| }
+
+///|
+fn main raise {
+  let owner = account_name()
+  guard !owner.is_empty() else {
+    fail("Sign in with moon login before preparing an account-specific archive")
+  }
+  let key = owner + "/mooncombo"
+  let base = staging_dir()
+  let src = base + "/package"
+  let check = base + "/check"
+  create_file(src + "/.moonignore", read_text(".moonignore"))
+  let files = read_text(".moonignore")
+    .split("\n")
+    .filter(s => s.has_prefix("!/"))
+    .map(s => s.to_owned().replace(old="!/", new=""))
+    .collect()
+  guard files.length() == 16 && files.contains("moon.mod") else {
+    fail("Review the registry manifest before changing its contents")
+  }
+  for name in files {
+    guard !name.contains("/") && !name.contains("\\") && !name.contains("..") else {
+      fail("Only top-level package files are supported")
+    }
+    let content = read_text(name)
+    let serialized = if name == "moon.mod" || name == "LIBRARY.md" {
+      content.replace_all(old="mooncombo/mooncombo", new=key)
+    } else {
+      content
+    }
+    create_file(src + "/" + name, serialized)
+  }
+  let guide = read_text(src + "/LIBRARY.md")
+  let blocks = guide.split("```moonbit\n").collect()
+  guard blocks.length() == 3 else { fail("Library examples changed") }
+  for idx, name in ["moon.pkg", "usage.mbt"] {
+    let snippet = blocks[idx + 1].to_owned().split("```").collect()[0]
+    create_file(check + "/consumer/" + name, snippet.to_owned())
+  }
+  create_file(
+    check + "/consumer/moon.mod",
+    "name = \"example/reader\"\nversion = \"0.1.0\"\nimport {\n  \"\{key}@0.1.0\",\n}\n",
+  )
+  moon(src, ["package", "--list"])
+  unpack_and_check(base, FixedArray::from_array(files[:]))
+  create_file(check + "/moon.work", "members = [\"library\", \"consumer\"]\n")
+  moon(check, ["check", "--target", "all", "--deny-warn"])
+  for target in ["js", "wasm", "wasm-gc"] {
+    moon(check, ["test", "--target", target, "--deny-warn"])
+  }
+  println("Local registry and consumer tests passed for " + key)
+  println("Staged module (no upload): " + src)
+}

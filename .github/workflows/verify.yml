@@ -30,13 +30,15 @@ jobs:
       - name: Format and typecheck
         run: |
           moon fmt --check
-          moon fmt --check scripts/bundle.mbtx scripts/verify.mbtx
+          moon fmt --check scripts/bundle.mbtx scripts/verify.mbtx scripts/registry.mbtx
           moon check --target all --deny-warn
       - name: Unit and documentation tests
         run: |
           moon test --target js --deny-warn
           moon test --target wasm --deny-warn
           moon test --target wasm-gc --deny-warn
+      - name: Check the packaged library and an external consumer
+        run: moon run --target js --deny-warn scripts/registry.mbtx
       - name: Prepare a headless browser
         run: |
           python -m pip install playwright==1.66.1
