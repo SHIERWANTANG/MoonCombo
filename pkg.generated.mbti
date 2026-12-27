@@ -11,6 +11,8 @@ pub fn combo_features(Array[Double], Array[Double], Array[Array[Double]], Int32,
 
 pub fn fit_curve(Array[Double], Array[Double]) -> Fit raise InputError
 
+pub fn load_review_model(String) -> ReviewModel raise InputError
+
 pub fn mono_features(Array[Double], Array[Double], Int32) -> Array[Double] raise InputError
 
 pub fn references(Double, Double) -> (Double, Double) raise InputError
@@ -34,6 +36,16 @@ pub struct Fit {
   relative_ok : Bool
   flags : Array[String]
 }
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Review {
+  predicted : Double
+  linear : Double
+  reference_p90 : Double
+}
+
+type ReviewModel
+pub fn ReviewModel::review(Self, Array[Double]) -> Review raise InputError
 
 // Type aliases
 

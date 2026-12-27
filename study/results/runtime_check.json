@@ -1,0 +1,17 @@
+{
+  "combo": {
+    "groups": 6117,
+    "n": 36815,
+    "runtime_max_abs": 0.0
+  },
+  "max_abs_error": {
+    "bliss": 5.684341886080802e-14,
+    "hsa": 0.0,
+    "linear": 8.526512829121202e-14
+  },
+  "mono": {
+    "groups": 629,
+    "n": 29285,
+    "runtime_max_abs": 0.0
+  }
+}

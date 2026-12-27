@@ -33,11 +33,11 @@ fn compute(line : String) -> String raise {
 }
 
 ///|
-extern "js" fn stream(f : (String) -> String) -> Unit =
-  #| f => {
+extern "js" fn stream(f : (String) -> String, audit : Bool) -> Unit =
+  #| (f,audit) => {
   #| const fs=require('node:fs'), dir='study/work/';
   #| const buff = fs.readFileSync(dir+'series.jsonl','utf8');
-  #| const out=fs.openSync(dir+'features.jsonl','w');
+  #| const out=fs.openSync(dir+(audit?'runtime.jsonl':'features.jsonl'),'w');
   #| let n=0, chunk='';
   #| try{
   #| for(const s of buff.split('\n')) {
@@ -51,6 +51,39 @@ extern "js" fn stream(f : (String) -> String) -> Unit =
   #| }
 
 ///|
+extern "js" fn is_audit() -> Bool =
+  #| () => process.argv.includes('--audit')
+
+///|
+extern "js" fn read_model() -> String =
+  #| () => require("node:fs").readFileSync("study/results/weights.json","utf8")
+
+///|
+fn audit_line(line : String, model : @mc.ReviewModel) -> String raise {
+  guard @json.parse(line) is [_, _, _, _, _, _, at, values, _] else {
+    fail("Unexpected audit record")
+  }
+  let idx : Array[Int32] = @json.from_json(at)
+  let input = @json.parse(compute(line))
+  guard input is [_, _, _, _, _, features, _] else { fail("Invalid features") }
+  let x : Array[Double] = @json.from_json(features)
+  let output = model.review(x)
+  let original : Double = if idx.length() == 1 {
+    let v : Array[Double] = @json.from_json(values)
+    v[idx[0]]
+  } else {
+    let v : Array[Array[Double]] = @json.from_json(values)
+    v[idx[0]][idx[1]]
+  }
+  @json.to_json([output.predicted, output.linear, original]).stringify()
+}
+
+///|
 fn main {
-  stream(line => try! compute(line))
+  if is_audit() {
+    let model = try! @mc.load_review_model(read_model())
+    stream(line => try! audit_line(line, model), true)
+  } else {
+    stream(line => try! compute(line), false)
+  }
 }
