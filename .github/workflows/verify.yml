@@ -1,0 +1,52 @@
+name: Verify MoonCombo
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: MoonBit + offline browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          "$HOME/.moon/bin/moon" version --all
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Format and typecheck
+        run: |
+          moon fmt --check
+          moon fmt --check scripts/bundle.mbtx scripts/verify.mbtx
+          moon check --target all --deny-warn
+      - name: Unit and documentation tests
+        run: |
+          moon test --target js --deny-warn
+          moon test --target wasm --deny-warn
+          moon test --target wasm-gc --deny-warn
+      - name: Prepare a headless browser
+        run: |
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Test the checked-in application without networking
+        run: python tests/test_offline.py
+      - name: Build CLI, study processor and browser worker
+        run: |
+          moon build --release --target js --deny-warn cmd/main cmd/study cmd/studio
+          moon run --target js --deny-warn scripts/bundle.mbtx
+          moon run --target js --deny-warn scripts/verify.mbtx
+      - name: Test the rebuilt application without networking
+        run: python tests/test_offline.py

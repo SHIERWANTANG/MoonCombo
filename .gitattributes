@@ -4,3 +4,7 @@
 *.pdf binary
 MoonCombo.html text eol=lf linguist-generated=true
 study/results/*.json linguist-generated=true
+# Keep the official license files verbatim, including upstream whitespace.
+docs/CC-BY-4.0.txt -text whitespace=-blank-at-eof
+docs/MPL-2.0.txt -text whitespace=-blank-at-eol
+docs/NotoSansSC-OFL.txt -text
