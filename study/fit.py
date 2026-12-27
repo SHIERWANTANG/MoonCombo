@@ -32,7 +32,7 @@ def digest(path):
 def dump(path, obj, small=False):
     path.write_text(json.dumps(obj, indent=None if small else 2, sort_keys=True,
                                allow_nan=False, separators=(",",":") if small else None)+"\n",
-                    encoding="utf8")
+                    encoding="utf8", newline="\n")
 
 
 def load(task, splits):

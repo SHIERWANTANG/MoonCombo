@@ -214,7 +214,7 @@ def prepare():
     WORK.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
     records = Counter()
-    with (WORK/"series.jsonl").open("w",encoding="utf-8") as f:
+    with (WORK/"series.jsonl").open("w",encoding="utf-8",newline="\n") as f:
         for k, (split, values, n, fp) in kept.items():
             if len(fingerprints[fp]) > 1:
                 audit[k.study]["duplicate_signal_excluded"] += 1
@@ -223,7 +223,7 @@ def prepare():
             records[k.task,split] += 1
             f.write(json.dumps([split, k.study,k.group,k.line, k.x,k.y,k.index(),values.tolist(),n],
                                allow_nan=False, separators=(",",":"))+"\n")
-    (RESULTS/"cohorts.json").write_text(json.dumps(dict(audit), indent=2, sort_keys=True)+"\n")
+    (RESULTS/"cohorts.json").write_text(json.dumps(dict(audit), indent=2, sort_keys=True)+"\n",newline="\n")
     print(dict(records))
     for st,row in sorted(audit.items()):
         print(st, dict(row))
