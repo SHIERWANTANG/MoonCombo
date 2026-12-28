@@ -1,56 +1,64 @@
 # MoonCombo
 
-用 MoonBit 编写的体外药效分析工具，支持单药浓度反应曲线拟合、双药联用矩阵分析和孔板读数复核。
+**把细胞药效实验的读数表做成剂量反应曲线、双药联用热图和可回查的结果表。**
 
-[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html) · [v0.1.0 发布页](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0) · [数据格式](docs/USAGE.md) · [Mooncakes](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.2) · [MoonBit API](LIBRARY.md) · [验证报告](docs/VALIDATION.md) · [复现指南](docs/ACCEPTANCE.md)
+MoonCombo 面向需要整理药物筛选数据的实验人员和学生。你可以把 Excel 里的浓度和读数直接粘贴到浏览器，按药物、细胞系和批次分别分析。选中曲线上的点或热图里的格子，就能看到它用了哪些读数、来自哪些孔，以及重复测量之间相差多少。
 
-MoonCombo 读取 CSV 或 TSV，按实验组、细胞系、时间、板号和药物分组。同一浓度下的多条读数参与均值计算，结果保留原始读数、记录号和表中提供的孔位。
+[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html) · [表格模板](examples/templates/) · [使用指南](docs/BRIEF.md)（[PDF](docs/MoonCombo-brief.pdf)） · [项目申报书](docs/SUBMISSION.md)（[PDF 参考稿](docs/MoonCombo-proposal.pdf)） · [Mooncakes](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.2)
 
-- **单药**　拟合四参数 Logistic 曲线（4PL），分别报告相对 IC₅₀ 和绝对 IC₅₀，计算实测峰值与对数浓度轴上的曲线下面积（AUC）。
-- **联用**　用同剂量的单药读数计算 HSA 和 Bliss 参照值，比较各浓度组合的实测抑制率、参照差值和排名。可预览暂时移除一条读数后的排名变化。
-- **孔板**　按同板空白和溶剂对照换算原始信号，在 96 孔或 384 孔板上定位重复孔，检查读数离散程度。
+## 你的表格适合做什么分析？
 
-![O’Neil 联用数据。左侧为 MK-1775 与 Niraparib 的 ΔBliss 矩阵，右侧为所选浓度组合的四条原始记录及逐条移除后的排名](docs/studio.png)
+| 手里的数据 | 想回答的问题 | 打开后可以做什么 |
+| --- | --- | --- |
+| [单药浓度与存活率](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/single.csv) | 药物浓度升高时，细胞反应如何变化？实测范围内是否达到 50% 抑制？ | 叠加不同组的曲线，查看实测点、半数抑制浓度（IC₅₀）和曲线下面积（AUC），导出每组一行的汇总表。 |
+| [双药浓度组合与抑制率](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/pair.csv) | 哪些组合的抑制率高于同剂量单药构成的参照？个别读数会改变排序吗？ | 在热图中切换实测值、HSA 和 Bliss 参照差值。选中一个组合，预览暂时排除一条记录后的排名变化。 |
+| [带孔位与对照的原始信号](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/plate.csv) | 同一条件下的几个孔读数差得很大，应该回查哪个孔？ | 在 96 孔或 384 孔板图上选孔，核对原始信号、同板对照及换算后的抑制率，导出带孔位的明细。 |
 
-## 快速开始
+## 用自己的数据开始
 
-### 离线工作台
+1. **打开工作台。** 保存 [MoonCombo.html](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html)，用 Edge 或 Chrome 打开。初始画面展示内置示例。点击左侧 **导入数据** 即可换成自己的表格，无需注册或安装分析软件。
+2. **整理表头。** 下载上表中对应的模板，保留表头，把演示行全部换成自己的记录。每行填一条读数，同一浓度的重复测量分别占行。不同批次用 `block` 区分。
+3. **粘贴并分析。** 从 Excel 复制包含表头的单元格，粘贴到「表格内容」，或选择 UTF-8 编码的 CSV / TSV 文件。确认读数类型，点 **开始分析**。网页不直接读取 `.xlsx` 文件。
+4. **核对并导出。** 选中要看的实验组，点图上的浓度点、组合格或孔位查看明细。点右上角 **导出结果**，按用途保存文件。
 
-下载 [MoonCombo.html](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html)，用 Edge 或 Chrome 打开即可。页面内置四组[示例数据](examples/)，也可以拖入文件或粘贴带表头的表格。计算在本机浏览器中完成，无需启动服务或上传数据。
+![在 MoonCombo 中导入自己的表格，选择读数类型后开始分析](docs/import.png)
 
-默认打开的是 [O’Neil 联用筛选数据](examples/oneil.csv)。在 OCUBM 细胞系中，选中的浓度组合有四条读数。点击右侧的 `#7`，可以比较该条记录对结果的影响。
+例如，已有的单药存活率表只需保留药名、细胞系、浓度、单位和存活率等列。下面是[单药模板](examples/templates/single.csv)的前两条记录，展示同一浓度下的重复读数如何填写。
 
-| 参与计算的记录 | 平均抑制率 | Bliss 参照 | ΔBliss（百分点） | ΔBliss 排名 |
-| --- | ---: | ---: | ---: | ---: |
-| 全部 4 条 | 57.77% | 4.45% | +53.32 | 1 / 16 |
-| 暂时排除 #7 | 46.46% | 4.45% | +42.02 | 6 / 16 |
+```csv
+drug,cell,dose,unit,viability,rep
+DrugA,Line1,0.01,uM,99,1
+DrugA,Line1,0.01,uM,97,2
+```
 
-预览只改变当前格的均值。两条单药轴和其余 15 格保持不变，原始记录仍保留在导出表中。计算使用未舍入的值，详见[复算过程](docs/ARCHITECTURE.md)。
+存活率填在 `viability`，抑制率填在 `inhibition`。百分数按 0 到 100 的尺度填写，例如 85% 填 `85`。只有一个浓度时可以查看读数，但无法拟合曲线。完整字段、单位、对照类型与导入限制见[数据格式](docs/USAGE.md)。
 
-在「导出结果」中可保存逐条核查表、分组汇总表、JSON、SVG 或 PNG。交互式 HTML 报告可以离线重开，**其中包含导入的原始表格**。
+## 结果怎么用
+
+- **做汇报**　将曲线或热图导出为 PNG 或 SVG。比较单药时可同时查看拟合曲线的相对中点和达到 50% 抑制的浓度。没有足够依据时，后者留空。
+- **复核结果**　用「分组汇总 CSV」比较各组，用「逐条核查 CSV」按记录号、重复编号或孔位查回原始读数。联用分析缺少对应单药对照时仍显示实测值，参照差值留空。
+- **交给同事继续看**　保存「可交互离线报告 HTML」。对方可以重新点选图表查看明细。计算在本机完成，刷新前请先导出。**交互报告含原始表格**，分享前请核对内容。
+
+![选中联用热图中的一个格子，在右侧核对参与计算的每条读数](docs/studio.png)
+
+## 分析方法与适用范围
+
+单药曲线采用四参数 Logistic 拟合。双药分析分别以效果较强的单药（HSA）和两药独立作用下的预期抑制率（Bliss）为参照。差值用于比较同一实验组中的实测组合，不能单凭差值判断统计显著性。
+
+可选的模型复核会暂时遮住一个已测浓度点的全部读数，再用其余数据估计这个点，提示哪些记录值得回查。预测不会补写缺失结果或改变实测排名。详见[计算方法](docs/ARCHITECTURE.md)、[验证报告及局限](docs/VALIDATION.md)和[研究复现步骤](study/README.md)。
+
+MoonCombo 仅用于已有体外实验数据的分析和教学，不能据此判断患者疗效或选择用药。
+
+## 命令行与 MoonBit 库
 
 ### 命令行
 
-解压 [v0.1.0 试用包](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo-v0.1.0-demo.zip)，在解压目录中用 Node.js 运行。已在 Node.js 24 上验证。
+需要重复处理同一格式的文件时，可用 Node.js 24 运行[试用包](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo-v0.1.0-demo.zip)中的命令行。把自己的表格保存为 `input.csv`，放到解压目录，在该目录执行以下命令。
 
 ```sh
-node mooncombo.cjs --format summary examples/gdsc.csv > summary.csv
-node mooncombo.cjs --format audit examples/oneil.csv > audit.csv
+node mooncombo.cjs --format summary input.csv > summary.csv
+node mooncombo.cjs --format audit input.csv > audit.csv
 ```
-
-第一条命令按细胞系汇总 CUDC-101 的单药数据。下表摘自 [summary.csv](examples/results/gdsc-summary.csv)，浓度单位为 µM。
-
-| 细胞系 | 正浓度数 | 相对 IC₅₀ | 绝对 IC₅₀ | 实测峰值 |
-| --- | ---: | ---: | ---: | ---: |
-| 786-0 | 9 | 0.3061 | 0.3362 | 91.15% |
-| NCI-H211 | 9 | 0.1896 | 0.1775 | 98.53% |
-| RXF 393 | 9 | 0.2726 | 0.2282 | 93.80% |
-
-相对 IC₅₀ 对应拟合曲线上下平台的中间响应，绝对 IC₅₀ 对应 50% 抑制率。若实测曲线在给定浓度范围内没有跨过 50%，绝对 IC₅₀ 留空。可用[部分响应示例](examples/partial.csv)核对这一情形。
-
-![CUDC-101 在三个细胞系中的实测点和拟合曲线](docs/curves.png)
-
-第二条命令保留每条输入记录。在 [audit.csv](examples/results/oneil-audit.csv) 中查找 `record=7`，可直接核对 `rank_bliss` 和 `omit_record_rank_bliss` 两列。
 
 ### MoonBit 库
 
@@ -79,28 +87,13 @@ test "viability to inhibition" {
 
 解析、拟合、联用参照计算和 CSV 导出均由 MoonBit 实现。浏览器通过 [Web Worker](cmd/studio/) 调用核心库，[命令行](cmd/main/)通过 Node.js 读写文件。参见[公开接口](pkg.generated.mbti)和[独立模块示例](LIBRARY.md)。
 
-## 数据复核与验证
-
-模型用于检查已有读数。程序临时遮住某一内部浓度点及其全部重复记录，用其余观测估计该点的抑制率。预测值单独列出，不填补缺测，也不参与联用排名。使用 `--no-model` 可关闭命令行预测。
-
-主研究使用 DrugComb 1.5 抽样数据和 HMS LINCS 数据，共 66,100 个遮挡点。按药物或无序药对划分开发数据，在验证集上分别比较 7 种单药方法和 9 种联用方法。下表为选出的梯度提升树与局部插值的平均绝对误差，单位为百分点，按研究等权汇总。
-
-| 任务 | 内部测试 · 插值 | 内部测试 · 模型 | 外部研究 · 插值 | 外部研究 · 模型 |
-| --- | ---: | ---: | ---: | ---: |
-| 单药 | 6.424 | 6.056 | 7.836 | 7.102 |
-| 联用 | 7.844 | 4.086 | 7.346 | 5.427 |
-
-不同研究间的误差差异较大。在 FLOBAK 上，模型误差比插值高 0.612 个百分点。另用 708,333 条 PRISM 曲线检验同一单药模型，平均绝对误差为 27.36 个百分点。[验证报告](docs/VALIDATION.md)列出了分研究结果、数据重叠检查和 5,000 条模拟曲线的 IC₅₀ 检验。[研究目录](study/README.md)提供数据清单和复现步骤。
-
-本工具仅供体外研究和教学。HSA、Bliss 差值不代表统计显著性，体外读数不能据以判断患者疗效或决定用药。
-
 ## 从源码构建
 
 在仓库根目录运行以下命令。安装 [MoonBit](https://www.moonbitlang.com/download/)（`moonc` 至少 `1.0.0-rc3`）和 [Node.js](https://nodejs.org/) 24。已提供模型权重，运行分析无需安装 Python 或重新训练。
 
 ```sh
 moon run --target js --deny-warn scripts/check_toolchain.mbtx
-moon run --target js cmd/main -- --format summary examples/gdsc.csv
+moon run --target js cmd/main -- --format summary examples/templates/single.csv
 moon check --target all --deny-warn
 moon test --target js --deny-warn
 moon test --target wasm --deny-warn

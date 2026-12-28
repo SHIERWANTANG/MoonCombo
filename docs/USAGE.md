@@ -4,6 +4,8 @@
 
 ## 导入表格
 
+第一次使用可从[单药](../examples/templates/single.csv)、[双药](../examples/templates/pair.csv)或[孔板](../examples/templates/plate.csv)模板开始。保留表头，删除模拟数据并替换为自己的读数。下表列出工作台内置的演示文件。
+
 工作台接受 UTF-8 编码的 CSV、TSV 和制表符分隔的剪贴板文本。第一行为表头，每行对应一条记录。同一浓度有多个读数时分行填写。请将 Excel 工作簿另存为 CSV UTF-8。
 
 | 示例文件 | 主要字段 | 输出 |

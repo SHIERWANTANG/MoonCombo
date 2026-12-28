@@ -2,6 +2,10 @@
 
 从一条原始读数追到联用排名，再核对模型和网页的输出。 本页适用于 [main](https://github.com/SHIERWANTANG/MoonCombo/tree/main)。v0.1.0 的 GitHub Release 保留首发时的文件。
 
+## 导入自己的数据
+
+可先按[使用指南](BRIEF.md)选择模板，替换表格内容，导入并导出核查表。命令行测试会判断每份模板的 CSV 文件与制表符粘贴文本是否生成同一份报告。下面的固定示例用于回归检查。
+
 ## 打开示例
 
 下载 [MoonCombo.html](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html)，断网后打开默认的 O’Neil 示例。选中格有 4 条读数，ΔBliss 为 +53.32 个百分点，排名 1/16。点击右侧 #7，预览变为 +42.02 和 6/16。还原后导出核查表，记录仍在。见[其他示例](DEMO.md)。
