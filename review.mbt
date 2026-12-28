@@ -35,7 +35,14 @@ fn Ensemble::validate(self : Ensemble, width : Int32) -> Unit raise InputError {
     if tree.is_empty() || tree.length() > 15 {
       raise Invalid("树结构长度无效")
     }
+    // The gb3 exporter writes a depth-three tree in parent-first order.
+    // Each non-root node must have exactly one incoming edge.
+    let depth = Array::make(tree.length(), -1)
+    depth[0] = 0
     for j, node in tree {
+      if depth[j] < 0 {
+        raise Invalid("模型包含未连接的节点")
+      }
       let (feat, t, l, r, v) = node
       if !t.is_finite() || !v.is_finite() || v.abs() > 1.0e6 {
         raise Invalid("模型权重超出范围")
@@ -51,6 +58,12 @@ fn Ensemble::validate(self : Ensemble, width : Int32) -> Unit raise InputError {
         l >= tree.length() ||
         r >= tree.length() {
         raise Invalid("非法特征或节点引用")
+      } else {
+        if l == r || depth[l] >= 0 || depth[r] >= 0 || depth[j] >= 3 {
+          raise Invalid("模型子节点重复或树深度超过 3")
+        }
+        depth[l] = depth[j] + 1
+        depth[r] = depth[j] + 1
       }
     }
   }

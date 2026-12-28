@@ -9,7 +9,7 @@ MoonCombo analyzes in-vitro dose responses and two-drug combinations. It accepts
 ## Installation
 
 ```sh
-moon add SHIERWANTANG/mooncombo@0.1.1
+moon add SHIERWANTANG/mooncombo@0.1.2
 ```
 
 ## Minimal consumer
@@ -46,6 +46,6 @@ Use `moon test --target js`, `moon test --target wasm` or `moon test --target wa
 - `analyze` accepts inhibition or viability as percentages, or raw signals with matched plate controls. An ambiguous `response` column needs `readout="inhibition"` or `readout="viability"`. Group identifiers and record numbers remain attached. Concentrations are normalized to µM.
 - `fit_curve` fits a bounded ascending four-parameter logistic curve on positive concentrations. Report the relative midpoint only when `relative_ok` holds. `absolute50` is optional. `crossings` independently calculates direct and isotonic interpolated crossings.
 - `references` returns HSA and Bliss reference percentages. Subtract the matched reference from the observed inhibition for a difference in percentage points. `scores` uses competition ranking. `omit` previews one record at a time without removing the underlying observations.
-- `analyze` defaults to no predictive model. To check a held-out interior coordinate, read the trusted [frozen weights](https://github.com/SHIERWANTANG/MoonCombo/blob/v0.1.0/study/results/weights.json) outside this library, then call `@mc.analyze(text, model=@mc.load_review_model(weights))`. Predictions never replace observations. See [sources and attribution](https://github.com/SHIERWANTANG/MoonCombo/blob/main/THIRD_PARTY_NOTICES.md) if redistributing the weights.
+- `analyze` defaults to no predictive model. To check a held-out interior coordinate, read the trusted [frozen weights](https://github.com/SHIERWANTANG/MoonCombo/blob/v0.1.0/study/results/weights.json) outside this library, then call `@mc.analyze(text, model=@mc.load_review_model(weights))`. The loader checks the schema, tree depth, parent links, feature indices and finite weights. Predictions never replace observations. See [sources and attribution](https://github.com/SHIERWANTANG/MoonCombo/blob/main/THIRD_PARTY_NOTICES.md) if redistributing the weights.
 
 The registry archive contains the numerical core, tests, this guide and the MIT license. The GitHub release contains the browser, command line, examples and full study. For retrospective in-vitro research and education only. These results cannot establish clinical efficacy, drug interactions in patients or treatment decisions.
