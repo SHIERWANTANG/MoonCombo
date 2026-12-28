@@ -2,7 +2,7 @@
 
 用 MoonBit 编写的体外药效分析工具，支持单药浓度反应曲线拟合、双药联用矩阵分析和孔板读数复核。
 
-[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo.html) · [v0.1.0 发布页](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0) · [数据格式](docs/USAGE.md) · [Mooncakes](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.1) · [MoonBit API](LIBRARY.md) · [验证报告](docs/VALIDATION.md)
+[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html) · [v0.1.0 发布页](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0) · [数据格式](docs/USAGE.md) · [Mooncakes](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.2) · [MoonBit API](LIBRARY.md) · [验证报告](docs/VALIDATION.md) · [复现指南](docs/ACCEPTANCE.md)
 
 MoonCombo 读取 CSV 或 TSV，按实验组、细胞系、时间、板号和药物分组。同一浓度下的多条读数参与均值计算，结果保留原始读数、记录号和表中提供的孔位。
 
@@ -16,7 +16,7 @@ MoonCombo 读取 CSV 或 TSV，按实验组、细胞系、时间、板号和药�
 
 ### 离线工作台
 
-下载 [MoonCombo.html](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo.html)，用 Edge 或 Chrome 打开即可。页面内置四组[示例数据](examples/)，也可以拖入文件或粘贴带表头的表格。计算在本机浏览器中完成，无需启动服务或上传数据。
+下载 [MoonCombo.html](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html)，用 Edge 或 Chrome 打开即可。页面内置四组[示例数据](examples/)，也可以拖入文件或粘贴带表头的表格。计算在本机浏览器中完成，无需启动服务或上传数据。
 
 默认打开的是 [O’Neil 联用筛选数据](examples/oneil.csv)。在 OCUBM 细胞系中，选中的浓度组合有四条读数。点击右侧的 `#7`，可以比较该条记录对结果的影响。
 
@@ -54,10 +54,10 @@ node mooncombo.cjs --format audit examples/oneil.csv > audit.csv
 
 ### MoonBit 库
 
-在自己的 MoonBit 模块中安装 [SHIERWANTANG/mooncombo 0.1.1](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.1)。
+在自己的 MoonBit 模块中安装 [SHIERWANTANG/mooncombo 0.1.2](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.2)。
 
 ```sh
-moon add SHIERWANTANG/mooncombo@0.1.1
+moon add SHIERWANTANG/mooncombo@0.1.2
 ```
 
 在调用方的 `moon.pkg` 中导入根包。
@@ -68,7 +68,7 @@ import {
 }
 ```
 
-[核心库](LIBRARY.md)接收表格字符串，返回带原始记录的 `Report`。以下测试将存活率换算成抑制率。
+[核心库](LIBRARY.md)接收表格字符串，返回带原始记录的 `Report`。将下例存为 `readout_test.mbt`，运行 `moon test --target js`。存活率 72% 对应抑制率 28%。
 
 ```moonbit
 test "viability to inhibition" {
@@ -96,9 +96,10 @@ test "viability to inhibition" {
 
 ## 从源码构建
 
-在仓库根目录运行以下命令。开发环境为 MoonBit `0.1.20261126` 和 Node.js 24。已提供模型权重，运行分析无需安装 Python 或重新训练。
+在仓库根目录运行以下命令。安装 [MoonBit](https://www.moonbitlang.com/download/)（`moonc` 至少 `1.0.0-rc3`）和 [Node.js](https://nodejs.org/) 24。已提供模型权重，运行分析无需安装 Python 或重新训练。
 
 ```sh
+moon run --target js --deny-warn scripts/check_toolchain.mbtx
 moon run --target js cmd/main -- --format summary examples/gdsc.csv
 moon check --target all --deny-warn
 moon test --target js --deny-warn
@@ -109,7 +110,7 @@ moon run --target js scripts/bundle.mbtx
 moon run --target js scripts/verify.mbtx
 ```
 
-构建产物为 `MoonCombo.html` 和 `dist/mooncombo.cjs`。[测试说明](docs/DEMO.md)包含独立模块调用及 Playwright 离线回归步骤。[GitHub Actions](https://github.com/SHIERWANTANG/MoonCombo/actions/workflows/verify.yml) 分别检查仓库中的网页和从源码重新构建的网页。
+构建产物为 `MoonCombo.html` 和 `dist/mooncombo.cjs`。[测试说明](docs/DEMO.md)包含独立模块调用及 Playwright 离线回归步骤。[GitHub Actions](https://github.com/SHIERWANTANG/MoonCombo/actions/workflows/verify.yml) 在 Linux、Windows、macOS 检查工具链、构建并运行调试和发布模式测试。在 Linux 上额外验证许可、示例、库归档、命令行和网页，重建前后各跑一遍断网交互。
 
 ## 许可与数据来源
 

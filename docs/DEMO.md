@@ -20,11 +20,12 @@
 
 ## 构建与测试
 
-在仓库根目录准备 MoonBit 和 Node.js。验证网页还需 Python 3.12 和 Playwright 1.66.1。
+在仓库根目录准备 MoonBit（moonc 1.0.0-rc3 或更新版本）和 Node.js 24。归档检查使用 Python 3.12 标准库。验证网页还需 Python 3.12 和 Playwright 1.66.1。
 
 ```sh
 moon fmt --check
-moon fmt --check scripts/bundle.mbtx scripts/verify.mbtx scripts/registry.mbtx
+moon run --target js --deny-warn scripts/check_toolchain.mbtx
+moon fmt --check scripts/check_toolchain.mbtx scripts/bundle.mbtx scripts/verify.mbtx scripts/registry.mbtx
 moon check --target all --deny-warn
 moon test --target js --deny-warn
 moon test --target wasm --deny-warn
@@ -38,8 +39,8 @@ python -m playwright install --only-shell chromium
 python tests/test_offline.py
 ```
 
-- **库测试**覆盖相对/绝对中点、部分响应、无跨越、目标遮挡、矩阵对称性、混合单位、CSV 引号、重复孔和同板对照、缺格、并列排名、逐条移除、CSV 文字转义与原始顺序。每个目标 25 项，同一组测试按目标重复运行。
-- **独立依赖测试**从实际归档重建一个本地工作区，用第二个模块编译运行 [核心库示例](../LIBRARY.md)。归档与工作台分开，工作区每个目标共 26 项，包括同一组 25 项库测试及 1 项外部调用测试。此项随主分支补充，复核原 v0.1.0 发行包时请用该快照内的命令。
+- **库测试**覆盖相对/绝对中点、部分响应、无跨越、目标遮挡、矩阵对称性、混合单位、CSV 引号、重复孔和同板对照、缺格、并列排名、逐条移除、CSV 文字转义与原始顺序。另有模型加载、分支舍入与结构损坏测试。每个目标 28 项，同一组测试按目标重复运行。
+- **独立依赖测试**从实际归档重建一个本地工作区，用第二个模块编译运行 [核心库示例](../LIBRARY.md)。归档与工作台分开，工作区每个目标共 30 项，包括 28 项库测试、1 项包文档测试及 1 项 GitHub 首页示例。此项随主分支补充，复核原 v0.1.0 发行包时请用该快照内的命令。
 - **命令行**检查四个内置示例、模型指纹、标准输入、关闭预测、损坏权重、读数方向和非法参数。`--format audit` 的记录号对应非空数据行序号，`--format summary` 按实验组汇总。表头和文字字段加引号，潜在表格公式以单引号保护，数值负号保留。
 - **网页**离线打开实际文件，执行矩阵、单药、孔板、导入错误、下载、交互报告重开及含特殊字符标签的测试。实际网络请求或浏览器脚本错误会令验收失败。Windows 优先使用系统 Edge，否则使用 Playwright Chromium。测试其他文件可传 `--file 路径`。
 - **跨端**原始读数、记录号、排名、提示和缺值逐项一致。O’Neil 核查 CSV 在本机两个运行时逐字节相同。GDSC 汇总表的拟合交点受不同数学实现的尾数影响，本次绝对交点差最大约 2.4 × 10⁻⁹ µM。上下平台差最大约 2.2 × 10⁻⁶ 个百分点。测试仅对明确列出的派生数值允许数值容差，详见 [compare_cli](../tests/test_offline.py)。
@@ -47,16 +48,16 @@ python tests/test_offline.py
 
 ## 从 Mooncakes 安装核心库
 
-[SHIERWANTANG/mooncombo@0.1.1](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.1) 已公开发布，许可证为 MIT。在独立的 MoonBit 模块中运行以下命令。
+[SHIERWANTANG/mooncombo@0.1.2](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.2) 已公开发布，许可证为 MIT。在独立的 MoonBit 模块中运行以下命令。
 
 ```sh
-moon view SHIERWANTANG/mooncombo@0.1.1
-moon add SHIERWANTANG/mooncombo@0.1.1
+moon view SHIERWANTANG/mooncombo@0.1.2
+moon add SHIERWANTANG/mooncombo@0.1.2
 ```
 
 按[调用示例](../LIBRARY.md)设置 `moon.pkg` 并添加测试文件。使用 `moon tree` 确认依赖来自注册表，在 JS、Wasm 和 Wasm GC 上分别执行测试。发布包只含核心库及其说明和测试。网页、命令行和研究材料见 [GitHub Release](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0)。
 
-[公开版本清单](https://mooncakes.io/api/v0/manifest/SHIERWANTANG/mooncombo@0.1.1)中的归档 SHA-256 为 `4995194b37bfc546d52c73ff96c51b309f99a1f7f4776726b2693edf713fd4ac`。从注册表安装的 16 个文件与本地发布包逐一比对一致。核心库 0.1.1 将包内说明改为 `README.md`，补全首页介绍和安装命令。计算代码与 0.1.0 相同，离线工作台和命令行仍使用 GitHub Release v0.1.0。
+[公开版本清单](https://mooncakes.io/api/v0/manifest/SHIERWANTANG/mooncombo@0.1.2)中的归档 SHA-256 为 `cd07afa1fdf27fb15d606e5d6bcc9cabc92478797b272a9629ef9f3f1d511d7c`。公开归档包含 17 个文件。0.1.2 加强了对重复子节点、孤立节点及超深树的检查，并补充了模型加载与预测测试。原始权重保持不变。GitHub 的 v0.1.0 Release 保留首发文件，当前网页请从主分支下载。
 
 ## 核心库打包
 

@@ -79,7 +79,7 @@ fn main raise {
   let check = base + "/check"
   // The documentation generator looks for README.md in the package root.
   // Keep the application README and release version separate from the library.
-  let version = "0.1.1"
+  let version = "0.1.2"
   let manifest = read_text(".moonignore").replace(
     old="!/LIBRARY.md",
     new="!/README.md",
@@ -90,7 +90,7 @@ fn main raise {
     .filter(s => s.has_prefix("!/"))
     .map(s => s.to_owned().replace(old="!/", new=""))
     .collect()
-  guard files.length() == 16 &&
+  guard files.length() == 17 &&
     files.contains("moon.mod") &&
     files.contains("README.md") else {
     fail("Review the registry manifest before changing its contents")
@@ -121,6 +121,22 @@ fn main raise {
     let snippet = blocks[idx + 1].to_owned().split("```").collect()[0]
     create_file(check + "/consumer/" + name, snippet.to_owned())
   }
+  // Exercise the GitHub quick start against the same external import.
+  let home = read_text("README.md").replace_all(
+    old="SHIERWANTANG/mooncombo",
+    new=key,
+  )
+  let examples = home.split("```moonbit\n").collect()
+  guard home.contains("moon add \{key}@\{version}") &&
+    examples.length() == 3 &&
+    examples[1].to_owned().split("```").collect()[0].to_owned() ==
+    read_text(check + "/consumer/moon.pkg") else {
+    fail("Check the README installation command and imports")
+  }
+  create_file(
+    check + "/consumer/readme_test.mbt",
+    examples[2].to_owned().split("```").collect()[0].to_owned(),
+  )
   create_file(
     check + "/consumer/moon.mod",
     "name = \"example/reader\"\nversion = \"0.1.0\"\nimport {\n  \"\{key}@\{version}\",\n}\n",
