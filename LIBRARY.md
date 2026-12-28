@@ -10,7 +10,7 @@ Add the module to your workspace, then import its root package in `moon.pkg`.
 
 ```moonbit
 import {
-  "mooncombo/mooncombo" @mc,
+  "SHIERWANTANG/mooncombo" @mc,
 }
 ```
 

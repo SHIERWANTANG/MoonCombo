@@ -45,11 +45,24 @@ python tests/test_offline.py
 - **跨端**原始读数、记录号、排名、提示和缺值逐项一致。O’Neil 核查 CSV 在本机两个运行时逐字节相同。GDSC 汇总表的拟合交点受不同数学实现的尾数影响，本次绝对交点差最大约 2.4 × 10⁻⁹ µM。上下平台差最大约 2.2 × 10⁻⁶ 个百分点。测试仅对明确列出的派生数值允许数值容差，详见 [compare_cli](../tests/test_offline.py)。
 - **云端**[GitHub Actions](https://github.com/SHIERWANTANG/MoonCombo/actions/workflows/verify.yml)在 Linux 上先测试提交的网页，再编译重建并复测。模型分组与重训不依赖 CI，见 [研究步骤](../study/README.md)。
 
+## 从 Mooncakes 安装核心库
+
+[SHIERWANTANG/mooncombo@0.1.0](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.0) 已公开发布，许可证为 MIT。在独立的 MoonBit 模块中运行以下命令。
+
+```sh
+moon view SHIERWANTANG/mooncombo@0.1.0
+moon add SHIERWANTANG/mooncombo@0.1.0
+```
+
+按[调用示例](../LIBRARY.md)设置 `moon.pkg` 并添加测试文件。使用 `moon tree` 确认依赖来自注册表，在 JS、Wasm 和 Wasm GC 上分别执行测试。发布包只含核心库及其说明和测试。网页、命令行和研究材料见 [GitHub Release](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0)。
+
+[公开版本清单](https://mooncakes.io/api/v0/manifest/SHIERWANTANG/mooncombo@0.1.0)中的归档 SHA-256 为 `d61df243a792c5500ccc6ed5cae359d73b7c965434294451c3da6d38447789b3`。首次发布后，从注册表安装的 16 个文件与本地发布包逐一比对一致。
+
 ## 核心库打包
 
-运行 `moon package --list` 可查看随库分发的文件。清单由 [`.moonignore`](../.moonignore) 指定，只包含核心源码、测试、模块配置、说明和许可证。网页、命令行和研究材料在 GitHub 单独分发。
+运行 `moon package --list` 可查看随库分发的文件。清单由 [`.moonignore`](../.moonignore) 指定，只包含核心源码、测试、模块配置、说明和许可证。
 
-源码使用本地模块名 `mooncombo/mooncombo`。维护者可在 `moon whoami` 确认账号后，执行 `moon run --target js --deny-warn scripts/registry.mbtx -- --account`。脚本在临时目录准备账号对应的模块，测试实际归档和独立调用示例，不上传文件。进入脚本输出的 `package` 目录执行 `moon publish --dry-run` 可检查发布条件。
+为保持 v0.1.0 的构建结果可复现，工作台源码保留本地模块名 `mooncombo/mooncombo`。`scripts/registry.mbtx` 在独立目录打包时使用 `SHIERWANTANG/mooncombo`。维护者可在 `moon whoami` 确认账号后，执行 `moon run --target js --deny-warn scripts/registry.mbtx -- --account`。脚本在临时目录准备账号对应的模块，测试实际归档和独立调用示例，不上传文件。进入脚本输出的 `package` 目录执行 `moon publish --dry-run` 可检查发布条件。
 
 ## 计算方法与适用范围
 

@@ -2,7 +2,7 @@
 
 用 MoonBit 编写的体外药效分析工具，支持单药浓度反应曲线拟合、双药联用矩阵分析和孔板读数复核。
 
-[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo.html) · [v0.1.0 发布页](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0) · [数据格式](docs/USAGE.md) · [MoonBit API](LIBRARY.md) · [验证报告](docs/VALIDATION.md)
+[下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo.html) · [v0.1.0 发布页](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0) · [数据格式](docs/USAGE.md) · [Mooncakes](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.0) · [MoonBit API](LIBRARY.md) · [验证报告](docs/VALIDATION.md)
 
 MoonCombo 读取 CSV 或 TSV，按实验组、细胞系、时间、板号和药物分组。同一浓度下的多条读数参与均值计算，结果保留原始读数、记录号和表中提供的孔位。
 
@@ -54,7 +54,21 @@ node mooncombo.cjs --format audit examples/oneil.csv > audit.csv
 
 ### MoonBit 库
 
-[核心库](LIBRARY.md)接收表格字符串，返回带原始记录的 `Report`。以下示例将存活率换算成抑制率，`@mc` 是根包的导入别名。
+在自己的 MoonBit 模块中安装 [SHIERWANTANG/mooncombo 0.1.0](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.0)。
+
+```sh
+moon add SHIERWANTANG/mooncombo@0.1.0
+```
+
+在调用方的 `moon.pkg` 中导入根包。
+
+```moonbit
+import {
+  "SHIERWANTANG/mooncombo" @mc,
+}
+```
+
+[核心库](LIBRARY.md)接收表格字符串，返回带原始记录的 `Report`。以下测试将存活率换算成抑制率。
 
 ```moonbit
 test "viability to inhibition" {

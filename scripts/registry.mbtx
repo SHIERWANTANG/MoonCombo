@@ -5,7 +5,7 @@
 extern "js" fn account_name() -> String =
   #| () => {
   #|   const args=process.argv.slice(2);
-  #|   if (!args.length) return "mooncombo";
+  #|   if (!args.length) return "SHIERWANTANG";
   #|   if (args.length!==1||args[0]!=="--account") throw Error("Use no arguments for local testing or --account for the signed-in namespace");
   #|   const s=require("node:child_process").execFileSync("moon",["whoami"],{encoding:"utf8",windowsHide:true});
   #|   const match=/^Logged in as ([a-zA-Z0-9][a-zA-Z0-9_.-]*)$/.exec(s.trim());
@@ -85,8 +85,10 @@ fn main raise {
       fail("Only top-level package files are supported")
     }
     let content = read_text(name)
-    let serialized = if name == "moon.mod" || name == "LIBRARY.md" {
+    let serialized = if name == "moon.mod" {
       content.replace_all(old="mooncombo/mooncombo", new=key)
+    } else if name == "LIBRARY.md" {
+      content.replace_all(old="SHIERWANTANG/mooncombo", new=key)
     } else {
       content
     }
