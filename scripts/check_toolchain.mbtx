@@ -1,0 +1,56 @@
+----
+import {
+  "moonbitlang/core/string",
+}
+----
+
+///|
+extern "js" fn compiler_version() -> String =
+  #| () => {
+  #|   const r = require("node:child_process").spawnSync("moonc", ["-v"], {encoding:"utf8",windowsHide:true});
+  #|   if (r.status !== 0) throw Error("Cannot run moonc -v");
+  #|   return (r.stdout || r.stderr).trim();
+  #| }
+
+///|
+fn satisfies(version : String) -> Bool raise {
+  let tag = version.trim().to_owned().split(" ").collect()[0]
+  .to_owned()
+  .split("+")
+  .collect()[0].to_owned()
+  let parts = tag
+    .strip_prefix("v")
+    .unwrap_or(tag[:])
+    .to_owned()
+    .split("-")
+    .collect()
+  let numbers = parts[0].to_owned().split(".").collect()
+  guard numbers.length() == 3 else { return false }
+  let major = @string.parse_int(numbers[0])
+  let minor = @string.parse_int(numbers[1])
+  let patch = @string.parse_int(numbers[2])
+  if major != 1 {
+    return major > 1
+  }
+  if minor > 0 || patch > 0 || parts.length() == 1 {
+    return true
+  }
+  guard parts.length() == 2 && parts[1].to_owned().strip_prefix("rc") is Some(n) else {
+    return false
+  }
+  @string.parse_int(n) >= 3
+}
+
+///|
+fn main raise {
+  guard !satisfies("v1.0.0-rc2+old") &&
+    satisfies("v1.0.0-rc3+build") &&
+    satisfies("v1.0.0-rc10") &&
+    satisfies("v1.0.0") &&
+    satisfies("v1.1.0") else {
+    fail("Compiler version check failed")
+  }
+  let version = compiler_version()
+  println("moonc " + version)
+  guard satisfies(version) else { fail("Upgrade to moonc 1.0.0-rc3 or later") }
+}

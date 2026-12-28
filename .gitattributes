@@ -10,3 +10,4 @@ docs/MPL-2.0.txt -text whitespace=-blank-at-eol
 docs/NotoSansSC-OFL.txt -text
 # Preserve the CLI output including its UTF-8 BOM and CRLF records.
 examples/results/*.csv -text whitespace=cr-at-eol
+docs/MoonBit-Core-NOTICE.txt -text whitespace=-blank-at-eof
