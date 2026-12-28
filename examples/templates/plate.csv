@@ -1,0 +1,9 @@
+plate,plate_size,well,role,drug,cell,dose,unit,signal
+P1,96,A1,blank,,,,,0.05
+P1,96,A2,blank,,,,,0.04
+P1,96,B1,vehicle,,,,,1.03
+P1,96,B2,vehicle,,,,,1.02
+P1,96,C1,sample,DrugA,Line1,0.1,uM,0.85
+P1,96,C2,sample,DrugA,Line1,0.1,uM,0.83
+P1,96,D1,sample,DrugA,Line1,1,uM,0.59
+P1,96,D2,sample,DrugA,Line1,1,uM,0.47

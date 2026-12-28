@@ -1,0 +1,17 @@
+drug,cell,dose,unit,viability,rep
+DrugA,Line1,0.01,uM,99,1
+DrugA,Line1,0.01,uM,97,2
+DrugA,Line1,0.03,uM,93,1
+DrugA,Line1,0.03,uM,95,2
+DrugA,Line1,0.1,uM,86,1
+DrugA,Line1,0.1,uM,82,2
+DrugA,Line1,0.3,uM,65,1
+DrugA,Line1,0.3,uM,69,2
+DrugA,Line1,1,uM,39,1
+DrugA,Line1,1,uM,45,2
+DrugA,Line1,3,uM,21,1
+DrugA,Line1,3,uM,19,2
+DrugA,Line1,10,uM,9,1
+DrugA,Line1,10,uM,7,2
+DrugA,Line1,30,uM,4,1
+DrugA,Line1,30,uM,6,2

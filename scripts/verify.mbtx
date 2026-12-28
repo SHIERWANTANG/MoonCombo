@@ -99,6 +99,22 @@ fn main raise {
       }
     }
   }
+  // The three input templates linked from the homepage must run as files
+  // and as pasted text, with each raw reading preserved.
+  for (template, expected) in [("single", 16), ("pair", 13), ("plate", 8)] {
+    let name = "examples/templates/" + template + ".csv"
+    let file = result(built, [name], "")
+    let pasted = result(
+      release,
+      ["-"],
+      load_text(name).replace_all(old=",", new="\t"),
+    )
+    assert_eq(file.stringify(), pasted.stringify())
+    guard file is { "records": Number(n, ..), "groups": [_], .. } &&
+      n == expected.to_double() else {
+      fail("Check input template " + template)
+    }
+  }
   let basic = "dose,unit,response\n1,uM,70\n"
   guard result(release, ["--readout", "viability", "-"], basic)
     is { "groups": [{ "points": [{ "avg": 30, .. }], .. }], .. } else {

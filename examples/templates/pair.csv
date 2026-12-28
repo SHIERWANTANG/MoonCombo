@@ -1,0 +1,14 @@
+drug1,drug2,cell,conc1,conc2,unit,inhibition,rep
+DrugA,DrugB,Line1,0,0,uM,0,1
+DrugA,DrugB,Line1,1,0,uM,20,1
+DrugA,DrugB,Line1,2,0,uM,34,1
+DrugA,DrugB,Line1,0,1,uM,12,1
+DrugA,DrugB,Line1,0,2,uM,30,1
+DrugA,DrugB,Line1,1,1,uM,40,1
+DrugA,DrugB,Line1,1,1,uM,42,2
+DrugA,DrugB,Line1,1,2,uM,53,1
+DrugA,DrugB,Line1,1,2,uM,77,2
+DrugA,DrugB,Line1,2,1,uM,54,1
+DrugA,DrugB,Line1,2,1,uM,58,2
+DrugA,DrugB,Line1,2,2,uM,71,1
+DrugA,DrugB,Line1,2,2,uM,73,2
