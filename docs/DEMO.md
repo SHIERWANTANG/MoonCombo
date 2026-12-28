@@ -47,22 +47,22 @@ python tests/test_offline.py
 
 ## 从 Mooncakes 安装核心库
 
-[SHIERWANTANG/mooncombo@0.1.0](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.0) 已公开发布，许可证为 MIT。在独立的 MoonBit 模块中运行以下命令。
+[SHIERWANTANG/mooncombo@0.1.1](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.1) 已公开发布，许可证为 MIT。在独立的 MoonBit 模块中运行以下命令。
 
 ```sh
-moon view SHIERWANTANG/mooncombo@0.1.0
-moon add SHIERWANTANG/mooncombo@0.1.0
+moon view SHIERWANTANG/mooncombo@0.1.1
+moon add SHIERWANTANG/mooncombo@0.1.1
 ```
 
 按[调用示例](../LIBRARY.md)设置 `moon.pkg` 并添加测试文件。使用 `moon tree` 确认依赖来自注册表，在 JS、Wasm 和 Wasm GC 上分别执行测试。发布包只含核心库及其说明和测试。网页、命令行和研究材料见 [GitHub Release](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0)。
 
-[公开版本清单](https://mooncakes.io/api/v0/manifest/SHIERWANTANG/mooncombo@0.1.0)中的归档 SHA-256 为 `d61df243a792c5500ccc6ed5cae359d73b7c965434294451c3da6d38447789b3`。首次发布后，从注册表安装的 16 个文件与本地发布包逐一比对一致。
+[公开版本清单](https://mooncakes.io/api/v0/manifest/SHIERWANTANG/mooncombo@0.1.1)中的归档 SHA-256 为 `4995194b37bfc546d52c73ff96c51b309f99a1f7f4776726b2693edf713fd4ac`。从注册表安装的 16 个文件与本地发布包逐一比对一致。核心库 0.1.1 将包内说明改为 `README.md`，补全首页介绍和安装命令。计算代码与 0.1.0 相同，离线工作台和命令行仍使用 GitHub Release v0.1.0。
 
 ## 核心库打包
 
 运行 `moon package --list` 可查看随库分发的文件。清单由 [`.moonignore`](../.moonignore) 指定，只包含核心源码、测试、模块配置、说明和许可证。
 
-为保持 v0.1.0 的构建结果可复现，工作台源码保留本地模块名 `mooncombo/mooncombo`。`scripts/registry.mbtx` 在独立目录打包时使用 `SHIERWANTANG/mooncombo`。维护者可在 `moon whoami` 确认账号后，执行 `moon run --target js --deny-warn scripts/registry.mbtx -- --account`。脚本在临时目录准备账号对应的模块，测试实际归档和独立调用示例，不上传文件。进入脚本输出的 `package` 目录执行 `moon publish --dry-run` 可检查发布条件。
+为保持 v0.1.0 的构建结果可复现，工作台源码保留本地模块名 `mooncombo/mooncombo`。`scripts/registry.mbtx` 在临时目录准备 `SHIERWANTANG/mooncombo`，将 `LIBRARY.md` 作为包内的 `README.md`，再从实际归档构建文档，核对包名、版本与安装示例。维护者可在 `moon whoami` 确认账号后，执行 `moon run --target js --deny-warn scripts/registry.mbtx -- --account`。脚本在临时目录准备账号对应的模块，测试实际归档和独立调用示例，不上传文件。进入脚本输出的 `package` 目录执行 `moon publish --dry-run` 可检查发布条件。
 
 ## 计算方法与适用范围
 

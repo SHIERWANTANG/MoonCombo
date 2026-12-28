@@ -1,12 +1,20 @@
 # MoonCombo
 
-A pure MoonBit library for **reviewing previously measured in-vitro responses**. Parse a CSV or TSV string locally, inspect measured replicates, compare single-agent concentration curves or a two-drug grid, and export traceable records. This package requires only MoonBit core. It performs no file I/O or network calls.
+MoonCombo 是用 MoonBit 编写的体外药效分析库。它读取 CSV 或 TSV 文本，拟合单药浓度反应曲线，计算双药联用的 HSA 与 Bliss 参照值，并保留每条读数的记录号和孔位。
+
+MoonCombo analyzes in-vitro dose responses and two-drug combinations. It accepts a CSV or TSV string and returns a report with the original measurements, fitted curves and reference scores. The library uses only MoonBit core and performs no file I/O or network calls.
 
 [Offline studio and CLI](https://github.com/SHIERWANTANG/MoonCombo/releases/tag/v0.1.0) · [Examples](https://github.com/SHIERWANTANG/MoonCombo/tree/v0.1.0/examples) · [Validation and limitations](https://github.com/SHIERWANTANG/MoonCombo/blob/main/docs/VALIDATION.md)
 
+## Installation
+
+```sh
+moon add SHIERWANTANG/mooncombo@0.1.1
+```
+
 ## Minimal consumer
 
-Add the module to your workspace, then import its root package in `moon.pkg`.
+Import the root package in `moon.pkg`.
 
 ```moonbit
 import {

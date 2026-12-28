@@ -1,3 +1,9 @@
+----
+import {
+  "moonbitlang/core/json",
+}
+----
+
 ///|
 /// Build and verify a registry archive. Nothing here publishes, authenticates
 /// or changes the module in the checkout. The account mode reads only the
@@ -71,30 +77,44 @@ fn main raise {
   let base = staging_dir()
   let src = base + "/package"
   let check = base + "/check"
-  create_file(src + "/.moonignore", read_text(".moonignore"))
-  let files = read_text(".moonignore")
+  // The documentation generator looks for README.md in the package root.
+  // Keep the application README and release version separate from the library.
+  let version = "0.1.1"
+  let manifest = read_text(".moonignore").replace(
+    old="!/LIBRARY.md",
+    new="!/README.md",
+  )
+  create_file(src + "/.moonignore", manifest)
+  let files = manifest
     .split("\n")
     .filter(s => s.has_prefix("!/"))
     .map(s => s.to_owned().replace(old="!/", new=""))
     .collect()
-  guard files.length() == 16 && files.contains("moon.mod") else {
+  guard files.length() == 16 &&
+    files.contains("moon.mod") &&
+    files.contains("README.md") else {
     fail("Review the registry manifest before changing its contents")
   }
   for name in files {
     guard !name.contains("/") && !name.contains("\\") && !name.contains("..") else {
       fail("Only top-level package files are supported")
     }
-    let content = read_text(name)
     let serialized = if name == "moon.mod" {
-      content.replace_all(old="mooncombo/mooncombo", new=key)
-    } else if name == "LIBRARY.md" {
-      content.replace_all(old="SHIERWANTANG/mooncombo", new=key)
+      read_text(name)
+      .replace(old="mooncombo/mooncombo", new=key)
+      .replace(old="readme = \"LIBRARY.md\"", new="readme = \"README.md\"")
+      .replace(old="version = \"0.1.0\"", new="version = \"\{version}\"")
+    } else if name == "README.md" {
+      read_text("LIBRARY.md").replace_all(old="SHIERWANTANG/mooncombo", new=key)
     } else {
-      content
+      read_text(name)
     }
     create_file(src + "/" + name, serialized)
   }
-  let guide = read_text(src + "/LIBRARY.md")
+  let guide = read_text(src + "/README.md")
+  guard guide.contains("moon add \{key}@\{version}") else {
+    fail("The documented installation command must match the registry version")
+  }
   let blocks = guide.split("```moonbit\n").collect()
   guard blocks.length() == 3 else { fail("Library examples changed") }
   for idx, name in ["moon.pkg", "usage.mbt"] {
@@ -103,10 +123,31 @@ fn main raise {
   }
   create_file(
     check + "/consumer/moon.mod",
-    "name = \"example/reader\"\nversion = \"0.1.0\"\nimport {\n  \"\{key}@0.1.0\",\n}\n",
+    "name = \"example/reader\"\nversion = \"0.1.0\"\nimport {\n  \"\{key}@\{version}\",\n}\n",
   )
   moon(src, ["package", "--list"])
   unpack_and_check(base, FixedArray::from_array(files[:]))
+  // Validate published documentation from the actual archive before creating
+  // the workspace, so the application README cannot mask a packaging error.
+  let library = check + "/library"
+  moon(library, ["doc"])
+  let resource = @json.parse(
+    read_text(library + "/_build/doc/" + key + "/resource.json"),
+  )
+  guard resource
+    is {
+      "readme_content": String(readme),
+      "meta_info": { "version": String(v), "name": String(module_name), .. },
+      ..
+    } &&
+    v == version &&
+    module_name == key &&
+    readme.contains("moon add \{key}@\{version}") &&
+    readme.contains("Reading results") else {
+    fail(
+      "Generated package documentation lacks the versioned installation guide",
+    )
+  }
   create_file(check + "/moon.work", "members = [\"library\", \"consumer\"]\n")
   moon(check, ["check", "--target", "all", "--deny-warn"])
   for target in ["js", "wasm", "wasm-gc"] {
