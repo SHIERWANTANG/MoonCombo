@@ -1,29 +1,29 @@
 # MoonCombo
 
-**把细胞药效实验的读数表做成剂量反应曲线、双药联用热图和可回查的结果表。**
+用 MoonBit 编写的离线体外药效数据分析与复核工具，用于生成单药剂量反应曲线、双药联用矩阵热图及可溯源的结果表。
 
-MoonCombo 面向需要整理药物筛选数据的实验人员和学生。你可以把 Excel 里的浓度和读数直接粘贴到浏览器，按药物、细胞系和批次分别分析。选中曲线上的点或热图里的格子，就能看到它用了哪些读数、来自哪些孔，以及重复测量之间相差多少。
+MoonCombo 支持直接粘贴 Excel 表格或导入 UTF-8 编码的 CSV / TSV 文件，按药物、细胞系与批次自动分组分析；选中曲线节点或热图单元即可追溯参与计算的每条原始读数、对应孔位及重复测量离散度。全部计算在本地浏览器完成，无需联网或上传数据。
 
 [下载离线工作台](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html) · [表格模板](examples/templates/) · [使用指南](docs/BRIEF.md)（[PDF](docs/MoonCombo-brief.pdf)） · [项目申报书](docs/SUBMISSION.md)（[PDF 参考稿](docs/MoonCombo-proposal.pdf)） · [Mooncakes](https://mooncakes.io/docs/SHIERWANTANG/mooncombo@0.1.2)
 
-## 你的表格适合做什么分析？
+## 分析模式与数据模板
 
-| 手里的数据 | 想回答的问题 | 打开后可以做什么 |
+| 分析模式与模板 | 适用输入数据 | 核心分析与导出输出 |
 | --- | --- | --- |
-| [单药浓度与存活率](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/single.csv) | 药物浓度升高时，细胞反应如何变化？实测范围内是否达到 50% 抑制？ | 叠加不同组的曲线，查看实测点、半数抑制浓度（IC₅₀）和曲线下面积（AUC），导出每组一行的汇总表。 |
-| [双药浓度组合与抑制率](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/pair.csv) | 哪些组合的抑制率高于同剂量单药构成的参照？个别读数会改变排序吗？ | 在热图中切换实测值、HSA 和 Bliss 参照差值。选中一个组合，预览暂时排除一条记录后的排名变化。 |
-| [带孔位与对照的原始信号](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/plate.csv) | 同一条件下的几个孔读数差得很大，应该回查哪个孔？ | 在 96 孔或 384 孔板图上选孔，核对原始信号、同板对照及换算后的抑制率，导出带孔位的明细。 |
+| [单药剂量反应](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/single.csv)（`single.csv`） | 单药浓度梯度与存活率 / 抑制率读数 | 叠加多组曲线并执行四参数 Logistic 拟合，报告实测点、相对/绝对 IC₅₀、实测峰值与曲线下面积（AUC），导出每组一行的汇总表。 |
+| [双药联用矩阵](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/pair.csv)（`pair.csv`） | 含对应单药对照的双药浓度组合抑制率 | 在热图中切换实测抑制率、ΔHSA 与 ΔBliss 参照差值；选中组合格可预览暂时排除单条重复读数后的均值与排名变化。 |
+| [孔板原始信号](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/examples/templates/plate.csv)（`plate.csv`） | 带板号、孔位与空白/溶剂对照的原始信号 | 按同板对照自动换算抑制率，在 96 孔或 384 孔板视图中定位重复孔并核对原始信号与离散度，导出含孔位的逐条核查表。 |
 
-## 用自己的数据开始
+## 快速开始
 
-1. **打开工作台。** 保存 [MoonCombo.html](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html)，用 Edge 或 Chrome 打开。初始画面展示内置示例。点击左侧 **导入数据** 即可换成自己的表格，无需注册或安装分析软件。
-2. **整理表头。** 下载上表中对应的模板，保留表头，把演示行全部换成自己的记录。每行填一条读数，同一浓度的重复测量分别占行。不同批次用 `block` 区分。
-3. **粘贴并分析。** 从 Excel 复制包含表头的单元格，粘贴到「表格内容」，或选择 UTF-8 编码的 CSV / TSV 文件。确认读数类型，点 **开始分析**。网页不直接读取 `.xlsx` 文件。
-4. **核对并导出。** 选中要看的实验组，点图上的浓度点、组合格或孔位查看明细。点右上角 **导出结果**，按用途保存文件。
+1. **打开离线工作台**：保存 [MoonCombo.html](https://github.com/SHIERWANTANG/MoonCombo/raw/refs/heads/main/MoonCombo.html) 并使用 Edge 或 Chrome 本地打开。初始界面载入内置示例，点击左侧 **导入数据** 即可切换为自有表格，无需注册或安装额外软件。
+2. **按模板整理表头**：下载上表对应的模板，保留首行表头并替换全部示例行。每行记录一条读数，同一浓度的重复测量分行填写；不同实验批次使用 `block` 列区分。
+3. **导入并执行分析**：从 Excel 复制含表头的单元格并粘贴至「表格内容」，或选择 UTF-8 编码的 CSV / TSV 文件（网页暂不直接解析 `.xlsx` 工作簿）。确认读数类型后点击 **开始分析**。
+4. **交互核查与导出**：选择目标实验组，点击曲线浓度点、联用组合格或板图孔位查看原始明细，通过右上角 **导出结果** 按需保存文件。
 
-![在 MoonCombo 中导入自己的表格，选择读数类型后开始分析](docs/import.png)
+![在 MoonCombo 中导入表格并选择读数类型开始分析](docs/import.png)
 
-例如，已有的单药存活率表只需保留药名、细胞系、浓度、单位和存活率等列。下面是[单药模板](examples/templates/single.csv)的前两条记录，展示同一浓度下的重复读数如何填写。
+以下为[单药模板](examples/templates/single.csv)的前两条记录，展示单药存活率表的基本列结构以及同一浓度下重复读数的分行写法：
 
 ```csv
 drug,cell,dose,unit,viability,rep
@@ -31,29 +31,29 @@ DrugA,Line1,0.01,uM,99,1
 DrugA,Line1,0.01,uM,97,2
 ```
 
-存活率填在 `viability`，抑制率填在 `inhibition`。百分数按 0 到 100 的尺度填写，例如 85% 填 `85`。只有一个浓度时可以查看读数，但无法拟合曲线。完整字段、单位、对照类型与导入限制见[数据格式](docs/USAGE.md)。
+存活率填写于 `viability` 列，抑制率填写于 `inhibition` 列，百分数均按 0 到 100 的尺度填写（例如 85% 填写 `85`）。仅有单个浓度时仅展示读数汇总，不执行曲线拟合。完整字段规范、浓度单位、对照标记及导入限制见[数据格式](docs/USAGE.md)。
 
-## 结果怎么用
+## 输出格式与结果复核
 
-- **做汇报**　将曲线或热图导出为 PNG 或 SVG。比较单药时可同时查看拟合曲线的相对中点和达到 50% 抑制的浓度。没有足够依据时，后者留空。
-- **复核结果**　用「分组汇总 CSV」比较各组，用「逐条核查 CSV」按记录号、重复编号或孔位查回原始读数。联用分析缺少对应单药对照时仍显示实测值，参照差值留空。
-- **交给同事继续看**　保存「可交互离线报告 HTML」。对方可以重新点选图表查看明细。计算在本机完成，刷新前请先导出。**交互报告含原始表格**，分享前请核对内容。
+- **图表导出（PNG / SVG）**：导出单药曲线与联用热图用于汇报或归档。单药分析同时给出拟合曲线的相对中点（相对 IC₅₀）与达到 50% 抑制的浓度（绝对 IC₅₀）；实测范围未跨过 50% 抑制时，绝对 IC₅₀ 留空。
+- **结构化表格（分组汇总 CSV / 逐条核查 CSV）**：「分组汇总 CSV」用于横向比较各实验组指标；「逐条核查 CSV」保留记录号、重复编号、孔位与原始读数，便于溯源复核。联用分析缺少对应单药对照时仍保留实测值，参照差值留空。
+- **可交互离线报告（HTML）**：打包当前分析结果与图表交互视图，便于协作者本地点选复查明细。计算在本机内存完成，刷新页面前请先导出；**交互报告包含原始表格**，外发前请核对数据内容。
 
-![选中联用热图中的一个格子，在右侧核对参与计算的每条读数](docs/studio.png)
+![联用热图与右侧原始读数明细核查视图](docs/studio.png)
 
 ## 分析方法与适用范围
 
-单药曲线采用四参数 Logistic 拟合。双药分析分别以效果较强的单药（HSA）和两药独立作用下的预期抑制率（Bliss）为参照。差值用于比较同一实验组中的实测组合，不能单凭差值判断统计显著性。
+单药剂量反应曲线采用有界四参数 Logistic（4PL）拟合。双药联用分析分别以效应较强的单药（HSA）与两药独立作用下的预期抑制率（Bliss）作为参照模型；参照差值仅用于比较同一实验组内的实测组合，不能单凭差值判断统计显著性。
 
-可选的模型复核会暂时遮住一个已测浓度点的全部读数，再用其余数据估计这个点，提示哪些记录值得回查。预测不会补写缺失结果或改变实测排名。详见[计算方法](docs/ARCHITECTURE.md)、[验证报告及局限](docs/VALIDATION.md)和[研究复现步骤](study/README.md)。
+可选的模型复核功能对已测内部浓度点执行留点估计（遮蔽该浓度点的全部重复读数并由其余观测推算），以标记潜在异常记录供人工复核。预测值不用于填补缺失结果，也不改变实测排名。详见[计算方法](docs/ARCHITECTURE.md)、[验证报告及局限](docs/VALIDATION.md)与[研究复现步骤](study/README.md)。
 
-MoonCombo 仅用于已有体外实验数据的分析和教学，不能据此判断患者疗效或选择用药。
+**适用范围**：MoonCombo 仅用于已有体外实验数据的回顾性分析与教学，不可据此判断患者疗效或指导临床用药。
 
 ## 命令行与 MoonBit 库
 
 ### 命令行
 
-需要重复处理同一格式的文件时，可用 Node.js 24 运行[试用包](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo-v0.1.0-demo.zip)中的命令行。把自己的表格保存为 `input.csv`，放到解压目录，在该目录执行以下命令。
+需要批量或重复处理同构表格时，可使用 Node.js 24 运行[试用包](https://github.com/SHIERWANTANG/MoonCombo/releases/download/v0.1.0/MoonCombo-v0.1.0-demo.zip)中的命令行工具。将表格保存为 `input.csv` 并置于解压目录后执行：
 
 ```sh
 node mooncombo.cjs --format summary input.csv > summary.csv
@@ -89,7 +89,7 @@ test "viability to inhibition" {
 
 ## 从源码构建
 
-在仓库根目录运行以下命令。安装 [MoonBit](https://www.moonbitlang.com/download/)（`moonc` 至少 `1.0.0-rc3`）和 [Node.js](https://nodejs.org/) 24。已提供模型权重，运行分析无需安装 Python 或重新训练。
+环境要求：[MoonBit](https://www.moonbitlang.com/download/)（`moonc` 至少 `1.0.0-rc3`）与 [Node.js](https://nodejs.org/) 24。仓库已内置模型权重，本地构建与运行分析无需安装 Python 或重新训练。在仓库根目录依次执行：
 
 ```sh
 moon run --target js --deny-warn scripts/check_toolchain.mbtx
@@ -103,7 +103,7 @@ moon run --target js scripts/bundle.mbtx
 moon run --target js scripts/verify.mbtx
 ```
 
-构建产物为 `MoonCombo.html` 和 `dist/mooncombo.cjs`。[测试说明](docs/DEMO.md)包含独立模块调用及 Playwright 离线回归步骤。[GitHub Actions](https://github.com/SHIERWANTANG/MoonCombo/actions/workflows/verify.yml) 在 Linux、Windows、macOS 检查工具链、构建并运行调试和发布模式测试。在 Linux 上额外验证许可、示例、库归档、命令行和网页，重建前后各跑一遍断网交互。
+构建产物为 `MoonCombo.html` 和 `dist/mooncombo.cjs`。[测试说明](docs/DEMO.md)包含独立模块调用及 Playwright 离线回归步骤。[GitHub Actions](https://github.com/SHIERWANTANG/MoonCombo/actions/workflows/verify.yml) 在 Linux、Windows、macOS 检查工具链、构建并运行调试和发布模式测试；Linux 作业额外校验许可文件、示例数据、注册表归档、命令行和离线网页，并在重建前后分别执行断网浏览器回归测试。
 
 ## 许可与数据来源
 
